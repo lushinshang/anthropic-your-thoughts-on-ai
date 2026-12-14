@@ -139,22 +139,529 @@ header.hero h1,header.hero p.lede{margin-left:0}
 h1{word-break:keep-all;overflow-wrap:anywhere;font-weight:var(--th-h1-weight);}
 </style>
 <style data-polish>
-/* Anthropic 暖米白＋陶土橘編輯風格微調（參考 .gh-ui 設計語彙） */
+/* Anthropic Editorial System — Awwwards / Webby / FWA Upgrade */
+:root {
+  --read-progress: 0;
+  --editorial-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --safe-teal: #0b5c51;
+  --safe-teal-soft: rgba(15, 123, 108, 0.14);
+  --accent-soft: rgba(204, 120, 92, 0.16);
+}
+
+html[data-theme="light"] {
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --ink: #141413;
+  --muted: #6c6a64;
+  --line: #e6dfd8;
+  --accent: #cc785c;
+  --accent-ink: #9c4b32;
+  --note: #f5f0e8;
+  --code: #efe9de;
+  --link: #9c4b32;
+  --card: #f5f0e8;
+  --card-line: #e6dfd8;
+  --signal: #cc785c;
+  --safe-teal: #0b5c51;
+  --safe-teal-soft: rgba(15, 123, 108, 0.14);
+  --accent-soft: rgba(204, 120, 92, 0.16);
+}
+
+html[data-theme="dark"] {
+  --bg: #181715;
+  --surface: #252320;
+  --ink: #faf9f5;
+  --muted: #a8a49c;
+  --line: #383530;
+  --accent: #d9896e;
+  --accent-ink: #e5a38d;
+  --note: #1f1e1b;
+  --code: #2a2723;
+  --link: #e5a38d;
+  --card: #1f1e1b;
+  --card-line: #383530;
+  --signal: #d9896e;
+  --safe-teal: #7fd6c6;
+  --safe-teal-soft: rgba(79, 193, 173, 0.18);
+  --accent-soft: rgba(217, 137, 110, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --safe-teal: #7fd6c6;
+    --safe-teal-soft: rgba(79, 193, 173, 0.18);
+    --accent-soft: rgba(217, 137, 110, 0.2);
+  }
+}
+
+/* 1. Top Reading Progress Rail */
+.ed-progress-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 120;
+  background: transparent;
+  pointer-events: none;
+}
+.ed-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--read-progress));
+  background: linear-gradient(90deg, var(--accent) 0%, var(--safe-teal) 100%);
+  transition: transform 0.08s linear;
+}
+
+/* 2. Sticky TOC + Utility Controls */
+nav.toc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+}
+nav.toc ul {
+  margin: 0;
+  padding: 0 18px 0 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+}
+nav.toc a {
+  transition: background-color 0.2s var(--editorial-ease), color 0.2s var(--editorial-ease);
+}
+nav.toc a.toc-active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.ed-nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ed-tool-btn,
+.ed-edition-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 34px;
+  transition: border-color 0.2s var(--editorial-ease), background-color 0.2s var(--editorial-ease), transform 0.15s var(--editorial-ease);
+}
+.ed-tool-btn:hover,
+.ed-edition-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.ed-tool-btn:active,
+.ed-edition-link:active {
+  transform: scale(0.97);
+}
+@media (max-width: 640px) {
+  nav.toc { padding: 0 8px; }
+  .ed-edition-link span.ed-full-lbl { display: none; }
+  .ed-tool-btn, .ed-edition-link { padding: 5px 9px; font-size: 12.5px; }
+}
+
+/* 3. Hero Masthead & KPI Bento Strip */
+header.hero {
+  position: relative;
+  padding-top: 44px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  background: radial-gradient(ellipse 90% 55% at 50% 0%, var(--accent-soft) 0%, transparent 72%);
+  border-radius: 20px;
+}
+header.hero .eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--note);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+header.hero h1 {
+  max-width: 720px;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+}
+.ed-kpi-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 720px;
+  margin: 22px auto 8px;
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .ed-kpi-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+.ed-kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 16px rgba(20, 20, 19, 0.04);
+  transition: transform 0.25s var(--editorial-ease), border-color 0.25s var(--editorial-ease);
+}
+.ed-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.ed-kpi-num {
+  display: block;
+  font-family: Georgia, "Noto Serif TC", serif;
+  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+.ed-kpi-card.is-teal .ed-kpi-num {
+  color: var(--safe-teal);
+}
+.ed-kpi-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.ed-kpi-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* 4. Editorial Typography & Pull Quotes */
 article strong {
   font-weight: 700;
-  background-image: linear-gradient(transparent 64%, rgba(204, 120, 92, 0.22) 64%);
+  background-image: linear-gradient(transparent 66%, var(--accent-soft) 66%);
   padding: 0 2px;
 }
-
-.summary-box,
-aside.note,
-blockquote {
-  border-radius: 12px;
+article h2[data-sec-num] {
+  position: relative;
 }
-
+.ed-sec-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--note);
+  border: 1px solid var(--line);
+  color: var(--accent-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72em;
+  font-weight: 700;
+  vertical-align: middle;
+  letter-spacing: 0.04em;
+}
+.summary-box,
+aside.note {
+  border-radius: 14px;
+}
+blockquote {
+  position: relative;
+  margin: 24px 0;
+  padding: 18px 20px 18px 24px;
+  background: var(--note);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+blockquote::before {
+  content: "“";
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  font-family: Georgia, serif;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.35;
+}
 table {
   border-radius: 10px;
   overflow: hidden;
+}
+
+/* 5. Scroll Reveal Choreography */
+.ed-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--editorial-ease), transform 0.55s var(--editorial-ease);
+}
+.ed-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 6. SVG Replay Micro-bar */
+.ed-svg-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.ed-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ed-replay-btn:hover {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* 7. Interactive Data Modules (Perspective Switcher, 12-Region Explorer, Voice Wall) */
+.ed-widget {
+  margin: 28px 0;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(20, 20, 19, 0.05);
+}
+.ed-widget-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ed-widget-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ed-widget-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ed-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ed-pill-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--editorial-ease);
+}
+.ed-pill-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.ed-pill-btn[aria-pressed="true"] {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: #ffffff;
+}
+
+/* Perspective Switcher Grid */
+.ed-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .ed-compare-grid { grid-template-columns: 1fr; }
+}
+.ed-compare-card {
+  background: var(--note);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.ed-compare-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.ed-compare-val {
+  font-family: Georgia, "Noto Serif TC", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent-ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.ed-compare-card.is-teal .ed-compare-val {
+  color: var(--safe-teal);
+}
+.ed-compare-desc {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* 12-Region Interactive Explorer */
+.ed-region-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ed-region-row {
+  display: grid;
+  grid-template-columns: 145px 1fr 140px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.ed-region-row.is-eastasia {
+  border-color: var(--accent);
+  background: var(--note);
+}
+.ed-region-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+.ed-region-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ed-bar-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.ed-bar-lbl {
+  width: 42px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.ed-bar-track {
+  flex: 1 1 auto;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--code);
+  overflow: hidden;
+}
+.ed-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s var(--editorial-ease);
+}
+.ed-bar-fill.is-slow { background: var(--safe-teal); }
+.ed-bar-fill.is-fast { background: var(--accent); }
+.ed-bar-pct {
+  width: 40px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ed-region-tag {
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: right;
+}
+@media (max-width: 640px) {
+  .ed-region-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    padding: 9px 11px;
+  }
+  .ed-region-name { grid-column: 1; grid-row: 1; }
+  .ed-region-tag { grid-column: 2; grid-row: 1; text-align: right; font-size: 12px; }
+  .ed-region-bars { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Voice Wall */
+.ed-voice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .ed-voice-grid { grid-template-columns: 1fr; }
+}
+.ed-voice-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ed-voice-card[hidden] {
+  display: none;
+}
+.ed-voice-quote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.ed-voice-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ed-voice-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--note);
+  border: 1px solid var(--line);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-reveal { opacity: 1; transform: none; transition: none; }
+  .ed-progress-fill, .ed-bar-fill, .ed-kpi-card { transition: none; }
 }
 
 </style>
@@ -273,6 +780,551 @@ table {
     if(e.key==='Tab'){e.preventDefault();btn.focus();}
   });
 })();
+</script>
+<script data-polish>
+/* Anthropic Editorial Interactive System — Vanilla ES6 (No External Deps) */
+(function () {
+  "use strict";
+
+  var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isTranslation = /translation-zh\.html/i.test(window.location.pathname) || !!document.querySelector('a[href="index.html"]');
+  var isGuide = !!document.getElementById("sec-3") && !isTranslation;
+
+  /* 1. Theme Toggle (Light / Dark) */
+  function initTheme() {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem("ed-theme"); } catch (e) {}
+    var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var current = saved || (sysDark ? "dark" : "light");
+    if (saved) root.setAttribute("data-theme", saved);
+
+    var toc = document.querySelector("nav.toc");
+    if (!toc) return;
+
+    var tools = document.createElement("div");
+    tools.className = "ed-nav-tools";
+
+    var editionLink = document.createElement("a");
+    editionLink.className = "ed-edition-link";
+    if (isTranslation) {
+      editionLink.href = "index.html";
+      editionLink.innerHTML = '<span>←</span><span class="ed-full-lbl">回</span><span>導讀</span>';
+      editionLink.setAttribute("aria-label", "切換至深度導讀頁");
+    } else {
+      editionLink.href = "translation-zh.html";
+      editionLink.innerHTML = '<span>譯</span><span class="ed-full-lbl">文版</span>';
+      editionLink.setAttribute("aria-label", "切換至全文譯本頁");
+    }
+
+    var themeBtn = document.createElement("button");
+    themeBtn.type = "button";
+    themeBtn.className = "ed-tool-btn";
+    function syncBtn(theme) {
+      var isDark = theme === "dark";
+      themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      themeBtn.setAttribute("aria-label", isDark ? "切換為淺色暖紙模式" : "切換為深色夜讀模式");
+      themeBtn.textContent = isDark ? "☀︎" : "☾";
+    }
+    syncBtn(current);
+
+    themeBtn.addEventListener("click", function () {
+      var next = current === "dark" ? "light" : "dark";
+      current = next;
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("ed-theme", next); } catch (e) {}
+      syncBtn(next);
+    });
+
+    tools.appendChild(editionLink);
+    tools.appendChild(themeBtn);
+    toc.appendChild(tools);
+  }
+
+  /* 2. Top Reading Progress Rail */
+  function initProgressRail() {
+    var rail = document.createElement("div");
+    rail.className = "ed-progress-rail";
+    rail.setAttribute("aria-hidden", "true");
+    var fill = document.createElement("div");
+    fill.className = "ed-progress-fill";
+    rail.appendChild(fill);
+    document.body.prepend(rail);
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      doc.style.setProperty("--read-progress", ratio.toFixed(4));
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
+  /* 3. TOC Active Section Highlight & Auto-Center */
+  function initTocHighlight() {
+    var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc ul a[href^='#']"));
+    var headings = links.map(function (a) {
+      return document.getElementById(a.getAttribute("href").slice(1));
+    }).filter(Boolean);
+    if (!headings.length || !("IntersectionObserver" in window)) return;
+
+    var activeId = headings[0].id;
+    function setActive(id) {
+      if (!id) return;
+      activeId = id;
+      links.forEach(function (a) {
+        var match = a.getAttribute("href") === "#" + id;
+        a.classList.toggle("toc-active", match);
+        if (match && a.scrollIntoView) {
+          var ul = a.closest("ul");
+          if (ul && ul.scrollWidth > ul.clientWidth) {
+            var left = a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2;
+            ul.scrollTo({ left: Math.max(0, left), behavior: prefersReduced ? "auto" : "smooth" });
+          }
+        }
+      });
+    }
+    setActive(activeId);
+
+    var io = new IntersectionObserver(function (entries) {
+      var visible = entries.filter(function (e) { return e.isIntersecting; });
+      if (visible.length) {
+        visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+        setActive(visible[0].target.id);
+      }
+    }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
+
+    headings.forEach(function (h) { io.observe(h); });
+  }
+
+  /* 4. Chapter Numeral Badges & Scroll Reveal */
+  function initEditorialPolish() {
+    var h2s = Array.prototype.slice.call(document.querySelectorAll("article h2[id^='sec-']"));
+    h2s.forEach(function (h2, idx) {
+      h2.setAttribute("data-sec-num", String(idx + 1).padStart(2, "0"));
+      var badge = document.createElement("span");
+      badge.className = "ed-sec-tag";
+      badge.textContent = String(idx + 1).padStart(2, "0");
+      h2.prepend(badge);
+    });
+
+    var targets = Array.prototype.slice.call(document.querySelectorAll("article h2, article figure, article blockquote, article aside.note, .ed-widget"));
+    if (!("IntersectionObserver" in window) || prefersReduced) {
+      targets.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+
+    targets.forEach(function (el) {
+      el.classList.add("ed-reveal");
+      io.observe(el);
+    });
+  }
+
+  /* 5. SVG Replay Micro-bar */
+  function initSvgReplay() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("figure.section-figure img[src$='.svg']"));
+    imgs.forEach(function (img) {
+      var fig = img.closest("figure");
+      if (!fig) return;
+      var bar = document.createElement("div");
+      bar.className = "ed-svg-bar";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ed-replay-btn";
+      btn.textContent = "↻ 重播圖表動畫";
+      var replaySvg = function () {
+        var pic = img.closest("picture");
+        var sources = pic ? Array.prototype.slice.call(pic.querySelectorAll("source")) : [];
+        var stamp = "r=" + Date.now();
+        sources.forEach(function (s) {
+          var base = s.getAttribute("srcset").split("?")[0];
+          s.setAttribute("srcset", base + "?" + stamp);
+        });
+        var baseImg = img.getAttribute("src").split("?")[0];
+        img.setAttribute("src", baseImg + "?" + stamp);
+      };
+      btn.addEventListener("click", replaySvg);
+      if (!prefersReduced && "IntersectionObserver" in window) {
+        var played = false;
+        var svgIo = new IntersectionObserver(function (entries) {
+          if (!played && entries.some(function (e) { return e.isIntersecting; })) {
+            played = true;
+            svgIo.disconnect();
+            if (img.complete) replaySvg();
+          }
+        }, { threshold: 0.25 });
+        svgIo.observe(fig);
+      }
+      bar.appendChild(btn);
+      var cap = fig.querySelector("figcaption");
+      if (cap) fig.insertBefore(bar, cap);
+      else fig.appendChild(bar);
+    });
+  }
+
+  /* 6. Hero 4-KPI Bento Strip (Guide Only) */
+  function initHeroBento() {
+    if (!isGuide) return;
+    var hero = document.querySelector("header.hero");
+    if (!hero) return;
+
+    var kpis = [
+      { target: 490074, suffix: "", label: "全球開放式訪談", sub: "180 國・總時長逾 14 年", teal: false },
+      { target: 76, suffix: "%", label: "談自身經濟正面", sub: "對照談「他人」82% 負面", teal: true },
+      { target: 215038, suffix: "", label: "主動提過度依賴", sub: "訪談未直接詢問卻湧現", teal: false },
+      { target: 1470, suffix: "", label: "台灣公開樣本數", sub: "中 936・英 500 份實測", teal: true }
+    ];
+
+    var grid = document.createElement("div");
+    grid.className = "ed-kpi-bento";
+    grid.setAttribute("aria-label", "核心數據摘要");
+
+    kpis.forEach(function (item) {
+      var card = document.createElement("div");
+      card.className = "ed-kpi-card" + (item.teal ? " is-teal" : "");
+      var numEl = document.createElement("span");
+      numEl.className = "ed-kpi-num";
+      numEl.textContent = prefersReduced ? item.target.toLocaleString("en-US") + item.suffix : "0" + item.suffix;
+      numEl.setAttribute("data-target", String(item.target));
+      numEl.setAttribute("data-suffix", item.suffix);
+
+      var lbl = document.createElement("span");
+      lbl.className = "ed-kpi-label";
+      lbl.textContent = item.label;
+
+      var sub = document.createElement("span");
+      sub.className = "ed-kpi-sub";
+      sub.textContent = item.sub;
+
+      card.appendChild(numEl);
+      card.appendChild(lbl);
+      card.appendChild(sub);
+      grid.appendChild(card);
+    });
+
+    var heroFig = hero.querySelector("figure.hero-figure");
+    if (heroFig) hero.insertBefore(grid, heroFig);
+    else hero.appendChild(grid);
+
+    if (prefersReduced || !("IntersectionObserver" in window)) return;
+    var animated = false;
+    var io = new IntersectionObserver(function (entries) {
+      if (animated) return;
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        animated = true;
+        io.disconnect();
+        var nums = grid.querySelectorAll(".ed-kpi-num");
+        var start = performance.now();
+        var dur = 950;
+        function step(now) {
+          var t = Math.min(1, (now - start) / dur);
+          var ease = 1 - Math.pow(1 - t, 3);
+          nums.forEach(function (el) {
+            var target = Number(el.getAttribute("data-target"));
+            var suffix = el.getAttribute("data-suffix") || "";
+            var val = Math.round(target * ease);
+            el.textContent = val.toLocaleString("en-US") + suffix;
+          });
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }, { threshold: 0.2 });
+    io.observe(grid);
+  }
+
+  /* 7. Interactive 12-Region Explorer (Replaces Horizontal Scroll Table) */
+  function initRegionExplorer() {
+    if (!isGuide) return;
+    var sec3 = document.getElementById("sec-3");
+    if (!sec3) return;
+    var tableWrap = null;
+    var el = sec3.nextElementSibling;
+    while (el && el.tagName !== "H2") {
+      if (el.classList.contains("table-scroll")) { tableWrap = el; break; }
+      el = el.nextElementSibling;
+    }
+    if (!tableWrap) return;
+
+    var rows = Array.prototype.slice.call(tableWrap.querySelectorAll("tbody tr")).map(function (tr, idx) {
+      var cells = tr.querySelectorAll("td");
+      var slow = parseFloat(cells[1].textContent);
+      var fast = parseFloat(cells[2].textContent);
+      return {
+        idx: idx,
+        region: cells[0].textContent.trim(),
+        slow: isNaN(slow) ? 0 : slow,
+        fast: isNaN(fast) ? 0 : fast,
+        summary: cells[3].textContent.trim()
+      };
+    });
+    if (!rows.length) return;
+
+    var widget = document.createElement("section");
+    widget.className = "ed-widget";
+    widget.setAttribute("aria-label", "全球 12 區 AI 開發步調互動探索器");
+
+    var head = document.createElement("div");
+    head.className = "ed-widget-head";
+    head.innerHTML = '<div><h3 class="ed-widget-title">全球 12 區開發步調互動排序</h3><p class="ed-widget-sub">點選排序維度，比較各區「放慢／暫停」與「加速開發」比例（手機端自動轉為零橫滑卡片）</p></div>';
+
+    var controls = document.createElement("div");
+    controls.className = "ed-pill-group";
+    var modes = [
+      { key: "fast", label: "依加速開發 ↓" },
+      { key: "slow", label: "依放慢／暫停 ↓" },
+      { key: "gap", label: "依加速−放慢落差" }
+    ];
+    var activeMode = "fast";
+
+    var list = document.createElement("div");
+    list.className = "ed-region-list";
+
+    function render(mode) {
+      activeMode = mode;
+      Array.prototype.forEach.call(controls.children, function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-mode") === mode ? "true" : "false");
+      });
+      var sorted = rows.slice().sort(function (a, b) {
+        if (mode === "slow") return b.slow - a.slow;
+        if (mode === "gap") return (b.fast - b.slow) - (a.fast - a.slow);
+        return b.fast - a.fast;
+      });
+      list.innerHTML = "";
+      sorted.forEach(function (r) {
+        var row = document.createElement("div");
+        row.className = "ed-region-row" + (r.region === "東亞" ? " is-eastasia" : "");
+        var slowW = Math.min(100, (r.slow / 8.5) * 100).toFixed(1);
+        var fastW = Math.min(100, (r.fast / 8.5) * 100).toFixed(1);
+        row.innerHTML =
+          '<div class="ed-region-name">' + r.region + (r.region === "東亞" ? " ★" : "") + "</div>" +
+          '<div class="ed-region-bars">' +
+            '<div class="ed-bar-line"><span class="ed-bar-lbl">放慢</span><div class="ed-bar-track"><div class="ed-bar-fill is-slow" style="width:' + slowW + '%"></div></div><span class="ed-bar-pct">' + r.slow.toFixed(1) + "%</span></div>" +
+            '<div class="ed-bar-line"><span class="ed-bar-lbl">加速</span><div class="ed-bar-track"><div class="ed-bar-fill is-fast" style="width:' + fastW + '%"></div></div><span class="ed-bar-pct">' + r.fast.toFixed(1) + "%</span></div>" +
+          "</div>" +
+          '<div class="ed-region-tag">' + r.summary + "</div>";
+        list.appendChild(row);
+      });
+    }
+
+    modes.forEach(function (m) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ed-pill-btn";
+      btn.setAttribute("data-mode", m.key);
+      btn.textContent = m.label;
+      btn.addEventListener("click", function () { render(m.key); });
+      controls.appendChild(btn);
+    });
+
+    head.appendChild(controls);
+    widget.appendChild(head);
+    widget.appendChild(list);
+    tableWrap.parentNode.replaceChild(widget, tableWrap);
+    render(activeMode);
+  }
+
+  /* 8. Perspective Switcher (Self vs Others / Global vs Taiwan) */
+  function initPerspectiveSwitcher() {
+    if (!isGuide) return;
+    var sec4 = document.getElementById("sec-4");
+    if (!sec4) return;
+    var anchor = sec4.nextElementSibling;
+    while (anchor && anchor.tagName !== "P") anchor = anchor.nextElementSibling;
+    if (!anchor) return;
+
+    var views = {
+      selfVsOthers: {
+        title: "雙重視角切換：談自己 vs. 談別人",
+        sub: "同樣是 AI 工具，當受訪者切換「自身經驗」與「觀察他人」時，正負評價瞬間反轉",
+        cards: [
+          { kicker: "談及「自己」經濟影響（22,285 則）", val: "76% 正面", desc: "多數受訪者感受到省時、增產或跨界接案紅利；學生看自身學習也有 74% 認為有幫助。", teal: true },
+          { kicker: "談及「周遭他人」經濟影響（9,062 則）", val: "82% 負面", desc: "講負面故事時提起「他人或整體 AI」比例達 24%（正面 6 倍）；教師看學生僅 14% 正面。", teal: false }
+        ]
+      },
+      globalVsTw: {
+        title: "尺度切換：全球全體 vs. 台灣公開樣本",
+        sub: "比對 Anthropic 報告全體母體（490,074 份）與公開子集內的台灣受訪者（1,470 份）",
+        cards: [
+          { kicker: "全球報告訴求主軸（490,074 份）", val: "安全 32% / 管道 27%", desc: "高收入國家顯著偏好放慢安全（r = 0.886）；東亞整體則是 8.0% 加速對 2.3% 放慢。", teal: true },
+          { kicker: "台灣公開樣本實測（TW，n = 1,470）", val: "放慢 165 vs 加速 152", desc: "軟體與自動化 677 次高居用法第一；最想守住藝術文化（274 次），最想改繁瑣工時（291 次）。", teal: false }
+        ]
+      }
+    };
+
+    var widget = document.createElement("section");
+    widget.className = "ed-widget";
+    widget.setAttribute("aria-label", "互動視角對照切換器");
+
+    var head = document.createElement("div");
+    head.className = "ed-widget-head";
+    var titleBox = document.createElement("div");
+    var titleEl = document.createElement("h3");
+    titleEl.className = "ed-widget-title";
+    var subEl = document.createElement("p");
+    subEl.className = "ed-widget-sub";
+    titleBox.appendChild(titleEl);
+    titleBox.appendChild(subEl);
+
+    var btns = document.createElement("div");
+    btns.className = "ed-pill-group";
+    var b1 = document.createElement("button");
+    b1.type = "button";
+    b1.className = "ed-pill-btn";
+    b1.textContent = "自我 vs. 他人";
+    var b2 = document.createElement("button");
+    b2.type = "button";
+    b2.className = "ed-pill-btn";
+    b2.textContent = "全球 vs. 台灣";
+    btns.appendChild(b1);
+    btns.appendChild(b2);
+
+    head.appendChild(titleBox);
+    head.appendChild(btns);
+
+    var grid = document.createElement("div");
+    grid.className = "ed-compare-grid";
+
+    function show(key) {
+      var v = views[key];
+      b1.setAttribute("aria-pressed", key === "selfVsOthers" ? "true" : "false");
+      b2.setAttribute("aria-pressed", key === "globalVsTw" ? "true" : "false");
+      titleEl.textContent = v.title;
+      subEl.textContent = v.sub;
+      grid.innerHTML = "";
+      v.cards.forEach(function (c) {
+        var card = document.createElement("div");
+        card.className = "ed-compare-card" + (c.teal ? " is-teal" : "");
+        card.innerHTML =
+          '<div class="ed-compare-kicker">' + c.kicker + "</div>" +
+          '<div class="ed-compare-val">' + c.val + "</div>" +
+          '<p class="ed-compare-desc">' + c.desc + "</p>";
+        grid.appendChild(card);
+      });
+    }
+
+    b1.addEventListener("click", function () { show("selfVsOthers"); });
+    b2.addEventListener("click", function () { show("globalVsTw"); });
+
+    widget.appendChild(head);
+    widget.appendChild(grid);
+    anchor.parentNode.insertBefore(widget, anchor.nextSibling);
+    show("selfVsOthers");
+  }
+
+  /* 9. Verified Voice Wall (Guide Only, Strict Verified Quotes) */
+  function initVoiceWall() {
+    if (!isGuide) return;
+    var sec6 = document.getElementById("sec-6");
+    if (!sec6) return;
+    var anchor = sec6.nextElementSibling;
+    while (anchor && anchor.tagName !== "UL") anchor = anchor.nextElementSibling;
+    if (!anchor) return;
+
+    var quotes = [
+      { cat: "tw", badge: "台灣現場", who: "台灣實驗室受訪者（報告正文引用）", text: "「希望 AI 來操作實驗室儀器，因為少子化正讓實驗室人力越來越少。」" },
+      { cat: "tw", badge: "台灣現場", who: "台灣創作者 r1-03cct9vb（TW 公開樣本）", text: "趕急件時曾借用 AI 構圖元素重畫，坦言「有點缺乏思考的感覺，讓我很不舒服」。" },
+      { cat: "tw", badge: "台灣現場", who: "台灣大學生 r1-01cchbqq（TW 公開樣本）", text: "因無法驗證未知科目的 AI 答案，選擇回頭用紙筆寫筆記，先看過教材再發問。" },
+      { cat: "gap", badge: "第三人稱", who: "伊拉克英文老師（報告正文引用）", text: "「學生以為自己在進步，老師看到更漂亮的作業，大家都開心——直到沒有工具的那一天。」" },
+      { cat: "econ", badge: "經濟與開發", who: "98% 靠 AI 寫碼的創辦人（報告正文引用）", text: "「我不敢相信我會這樣說，但請慢下來。」" },
+      { cat: "redline", badge: "創作與依賴", who: "日本受訪者（報告正文引用）", text: "因日常訊息也交給 AI 代回而自省：「真正的我，最近已經很久沒有出現在世界上了。」" }
+    ];
+
+    var cats = [
+      { key: "all", label: "全部 6 則" },
+      { key: "tw", label: "台灣現場" },
+      { key: "gap", label: "第三人稱" },
+      { key: "econ", label: "經濟與開發" },
+      { key: "redline", label: "創作與依賴" }
+    ];
+
+    var widget = document.createElement("section");
+    widget.className = "ed-widget";
+    widget.setAttribute("aria-label", "實證訪談聲音牆");
+
+    var head = document.createElement("div");
+    head.className = "ed-widget-head";
+    head.innerHTML = '<div><h3 class="ed-widget-title">實證聲音牆：公開訪談裡的真實切面</h3><p class="ed-widget-sub">全數取自 Anthropic 官方報告引述與 TW 公開逐字稿（附對應代碼），依主題篩選</p></div>';
+
+    var chips = document.createElement("div");
+    chips.className = "ed-pill-group";
+
+    var grid = document.createElement("div");
+    grid.className = "ed-voice-grid";
+
+    var cards = quotes.map(function (q) {
+      var card = document.createElement("article");
+      card.className = "ed-voice-card";
+      card.setAttribute("data-cat", q.cat);
+      card.innerHTML =
+        '<p class="ed-voice-quote">' + q.text + "</p>" +
+        '<div class="ed-voice-meta"><span>' + q.who + '</span><span class="ed-voice-badge">' + q.badge + "</span></div>";
+      grid.appendChild(card);
+      return card;
+    });
+
+    function filter(key) {
+      Array.prototype.forEach.call(chips.children, function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-cat") === key ? "true" : "false");
+      });
+      cards.forEach(function (c) {
+        c.hidden = key !== "all" && c.getAttribute("data-cat") !== key;
+      });
+    }
+
+    cats.forEach(function (c) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ed-pill-btn";
+      btn.setAttribute("data-cat", c.key);
+      btn.textContent = c.label;
+      btn.addEventListener("click", function () { filter(c.key); });
+      chips.appendChild(btn);
+    });
+
+    head.appendChild(chips);
+    widget.appendChild(head);
+    widget.appendChild(grid);
+    anchor.parentNode.insertBefore(widget, anchor.nextSibling);
+    filter("all");
+  }
+
+  function boot() {
+    initTheme();
+    initProgressRail();
+    initHeroBento();
+    initRegionExplorer();
+    initPerspectiveSwitcher();
+    initVoiceWall();
+    initSvgReplay();
+    initEditorialPolish();
+    initTocHighlight();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
+
 </script>
 </body>
 </html>
