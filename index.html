@@ -127,82 +127,98 @@ footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid 
 </style>
 <style data-theme>
 /* theme: custom */
-:root{--bg:#faf9f5;--surface:#ffffff;--ink:#141413;--muted:#6c6a64;--line:#e6dfd8;--accent:#cc785c;--accent-ink:#9c4b32;--note:#f5f0e8;--code:#efe9de;--link:#9c4b32;--card:#f5f0e8;--card-line:#e6dfd8;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:#cc785c;--th-on-accent:#111111;--th-font-body:-apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;--th-font-display:Georgia, "Noto Serif TC", "Songti TC", "PingFang TC", sans-serif;--th-h1-weight:600;}
-@media (prefers-color-scheme: dark){:root{--bg:#181715;--surface:#252320;--ink:#faf9f5;--muted:#a09d96;--line:#383530;--accent:#d9896e;--accent-ink:#e5a38d;--note:#1f1e1b;--code:#2a2723;--link:#e5a38d;--card:#1f1e1b;--card-line:#383530;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:#d9896e;--th-on-accent:#111111;}}
+:root{--bg:#f3f4f1;--surface:#ffffff;--ink:#1c1b19;--muted:#5d625f;--line:#d9dbd6;--accent:#1c1b19;--accent-ink:#1c1b19;--note:#eaede8;--code:#e5e8e3;--link:#1f4e79;--card:#ffffff;--card-line:#d9dbd6;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:var(--accent);--th-on-accent:#f3f4f1;--th-font-body:-apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;--th-font-display:"Noto Serif TC", "Songti TC", "PingFang TC", Georgia, serif;--th-radius:4px;--th-radius-card:0px;--th-radius-note:0px;--th-radius-code:3px;--th-h1-weight:700;}
+@media (prefers-color-scheme: dark){:root{--bg:#121416;--surface:#191c1f;--ink:#eceae4;--muted:#a3a7a3;--line:#2c2f31;--accent:#eceae4;--accent-ink:#eceae4;--note:#1a1d20;--code:#212529;--link:#8db8e3;--card:#191c1f;--card-line:#2c2f31;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:var(--accent);--th-on-accent:#121416;}}
 .skip{color:var(--th-on-accent)}
 body{font-family:var(--th-font-body)}
 h1,h2,h3{font-family:var(--th-font-display)}
-@media (min-width:761px){h2{border-left:5px solid var(--th-signal,var(--accent));margin-left:calc(-14px - 5px)}}
-@media (max-width:760px){h2{border-top-color:var(--th-signal,var(--accent))}}
+h2{margin-left:0;padding-left:0;border:0}
 header.hero{text-align:left;max-width:720px;margin-left:auto;margin-right:auto}
 header.hero h1,header.hero p.lede{margin-left:0}
 h1{word-break:keep-all;overflow-wrap:anywhere;font-weight:var(--th-h1-weight);}
+figure img,.mermaid-scroll,.table-scroll,.lane{border-radius:var(--th-radius)}
+section.summary-card{border-radius:var(--th-radius-card)}
+aside.note{border-radius:var(--th-radius-note)}
+code{border-radius:var(--th-radius-code)}
 </style>
 <style data-polish>
-/* Anthropic Editorial System — Awwwards / Webby / FWA Upgrade */
+/* Independent Editorial Data-Journalism System (Cold Paper + Ink + Single Semantic Data Pair) */
 :root {
+  --paper: #f3f4f1;
+  --ink: #1c1b19;
+  --mute: #5d625f;
+  --rule: #d9dbd6;
+  --brake: #1f4e79;
+  --throttle: #8a5a00;
+  --font-text: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-display: "Noto Serif TC", "Songti TC", "PingFang TC", Georgia, serif;
   --read-progress: 0;
-  --editorial-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --safe-teal: #0b5c51;
-  --safe-teal-soft: rgba(15, 123, 108, 0.14);
-  --accent-soft: rgba(204, 120, 92, 0.16);
 }
 
 html[data-theme="light"] {
-  --bg: #faf9f5;
+  --paper: #f3f4f1;
+  --bg: #f3f4f1;
   --surface: #ffffff;
-  --ink: #141413;
-  --muted: #6c6a64;
-  --line: #e6dfd8;
-  --accent: #cc785c;
-  --accent-ink: #9c4b32;
-  --note: #f5f0e8;
-  --code: #efe9de;
-  --link: #9c4b32;
-  --card: #f5f0e8;
-  --card-line: #e6dfd8;
-  --signal: #cc785c;
-  --safe-teal: #0b5c51;
-  --safe-teal-soft: rgba(15, 123, 108, 0.14);
-  --accent-soft: rgba(204, 120, 92, 0.16);
+  --ink: #1c1b19;
+  --mute: #5d625f;
+  --muted: #5d625f;
+  --rule: #d9dbd6;
+  --line: #d9dbd6;
+  --accent: #1c1b19;
+  --accent-ink: #1c1b19;
+  --note: #eaede8;
+  --code: #e5e8e3;
+  --link: #1f4e79;
+  --card: #ffffff;
+  --card-line: #d9dbd6;
+  --brake: #1f4e79;
+  --throttle: #8a5a00;
 }
 
 html[data-theme="dark"] {
-  --bg: #181715;
-  --surface: #252320;
-  --ink: #faf9f5;
-  --muted: #a8a49c;
-  --line: #383530;
-  --accent: #d9896e;
-  --accent-ink: #e5a38d;
-  --note: #1f1e1b;
-  --code: #2a2723;
-  --link: #e5a38d;
-  --card: #1f1e1b;
-  --card-line: #383530;
-  --signal: #d9896e;
-  --safe-teal: #7fd6c6;
-  --safe-teal-soft: rgba(79, 193, 173, 0.18);
-  --accent-soft: rgba(217, 137, 110, 0.2);
+  --paper: #121416;
+  --bg: #121416;
+  --surface: #191c1f;
+  --ink: #eceae4;
+  --mute: #a3a7a3;
+  --muted: #a3a7a3;
+  --rule: #2c2f31;
+  --line: #2c2f31;
+  --accent: #eceae4;
+  --accent-ink: #eceae4;
+  --note: #1a1d20;
+  --code: #212529;
+  --link: #8db8e3;
+  --card: #191c1f;
+  --card-line: #2c2f31;
+  --brake: #8db8e3;
+  --throttle: #e0b14a;
 }
 
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) {
-    --safe-teal: #7fd6c6;
-    --safe-teal-soft: rgba(79, 193, 173, 0.18);
-    --accent-soft: rgba(217, 137, 110, 0.2);
+    --paper: #121416;
+    --ink: #eceae4;
+    --mute: #a3a7a3;
+    --rule: #2c2f31;
+    --brake: #8db8e3;
+    --throttle: #e0b14a;
   }
 }
 
-/* 1. Top Reading Progress Rail */
+.num {
+  font-family: var(--font-text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 1. Top Reading Progress Hairline */
 .ed-progress-rail {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   z-index: 120;
-  background: transparent;
   pointer-events: none;
 }
 .ed-progress-fill {
@@ -210,458 +226,518 @@ html[data-theme="dark"] {
   width: 100%;
   transform-origin: left center;
   transform: scaleX(var(--read-progress));
-  background: linear-gradient(90deg, var(--accent) 0%, var(--safe-teal) 100%);
-  transition: transform 0.08s linear;
+  background: var(--ink);
 }
 
-/* 2. Sticky TOC + Utility Controls */
+/* 2. Sticky Editorial Navigation */
 nav.toc {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  border-bottom: 1px solid var(--rule);
+}
+.ed-toc-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 0 12px;
+  gap: 12px;
 }
 nav.toc ul {
   margin: 0;
-  padding: 0 18px 0 4px;
+  padding: 0 36px 0 0;
   flex: 1 1 auto;
   min-width: 0;
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+  max-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
 }
-nav.toc a {
-  transition: background-color 0.2s var(--editorial-ease), color 0.2s var(--editorial-ease);
+nav.toc ul a {
+  border-radius: 0;
+  padding: 10px 10px;
+  font-weight: 500;
+  color: var(--mute);
+  transition: color 0.15s ease;
 }
-nav.toc a.toc-active {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-  font-weight: 700;
+nav.toc ul a:hover,
+nav.toc ul a:focus-visible {
+  background: transparent;
+  color: var(--ink);
+}
+nav.toc ul a.toc-active {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--ink);
 }
 .ed-nav-tools {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
 }
 .ed-tool-btn,
 .ed-edition-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 1px solid var(--rule);
+  background: var(--paper);
   color: var(--ink);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  min-height: 34px;
-  transition: border-color 0.2s var(--editorial-ease), background-color 0.2s var(--editorial-ease), transform 0.15s var(--editorial-ease);
+}
+.ed-tool-btn {
+  min-width: 40px;
+  padding: 0;
+  font-size: 15px;
 }
 .ed-tool-btn:hover,
 .ed-edition-link:hover {
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-.ed-tool-btn:active,
-.ed-edition-link:active {
-  transform: scale(0.97);
+  border-color: var(--ink);
 }
 @media (max-width: 640px) {
-  nav.toc { padding: 0 8px; }
-  .ed-edition-link span.ed-full-lbl { display: none; }
-  .ed-tool-btn, .ed-edition-link { padding: 5px 9px; font-size: 12.5px; }
+  .ed-toc-inner { padding: 0 10px; gap: 6px; }
+  .ed-edition-link { padding: 0 10px; font-size: 12.5px; }
 }
 
-/* 3. Hero Masthead & KPI Bento Strip */
+/* 3. Editorial Hero & 10x10 Waffle Perspective Flip */
 header.hero {
-  position: relative;
-  padding-top: 44px;
   max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-  background: radial-gradient(ellipse 90% 55% at 50% 0%, var(--accent-soft) 0%, transparent 72%);
-  border-radius: 20px;
+  margin: 0 auto;
+  padding: 44px 0 8px;
+  text-align: left;
+  background: none;
 }
-header.hero .eyebrow {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--note);
-  border: 1px solid var(--line);
-  font-size: 13px;
-  margin-bottom: 14px;
+header.hero .eyebrow:empty {
+  display: none;
 }
 header.hero h1 {
   max-width: 720px;
+  margin: 0 0 12px;
   letter-spacing: -0.02em;
-  line-height: 1.24;
+  line-height: 1.22;
 }
-.ed-kpi-bento {
+header.hero .lede {
+  margin: 0 0 10px;
+  color: var(--mute);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+header.hero .byline {
+  margin: 0 0 24px;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+
+.flip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 720px;
-  margin: 22px auto 8px;
-  text-align: left;
+  grid-template-columns: minmax(0, 212px) 1fr;
+  gap: 24px 32px;
+  align-items: center;
+  margin: 24px 0 28px;
+  padding: 24px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
-@media (max-width: 760px) {
-  .ed-kpi-bento {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
+.waffle {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  aspect-ratio: 1;
 }
-.ed-kpi-card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 16px;
-  box-shadow: 0 4px 16px rgba(20, 20, 19, 0.04);
-  transition: transform 0.25s var(--editorial-ease), border-color 0.25s var(--editorial-ease);
-}
-.ed-kpi-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-}
-.ed-kpi-num {
+.waffle i {
   display: block;
-  font-family: Georgia, "Noto Serif TC", serif;
-  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.85rem);
+  border: 1.5px solid var(--ink);
+  border-radius: 1px;
+  background: transparent;
+  transition: background-color 0.25s ease;
+  transition-delay: calc(var(--i, 0) * 6ms);
+}
+.flip[data-view="self"] .waffle i.on {
+  background: var(--ink);
+}
+.flip[data-view="others"] .waffle i.on {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ink) 0 2px,
+    transparent 2px 5px
+  );
+}
+.flip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.flip figcaption {
+  margin: 0;
+  max-width: none;
+  text-align: left;
+  color: var(--ink);
+}
+.flip-pct {
+  display: block;
+  font-size: clamp(3.4rem, 2.5rem + 3.8vw, 5.2rem);
+  line-height: 1;
   font-weight: 700;
-  line-height: 1.15;
-  color: var(--accent-ink);
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
-.ed-kpi-card.is-teal .ed-kpi-num {
-  color: var(--safe-teal);
+.flip-txt {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
 }
-.ed-kpi-label {
+.flip-n {
   display: block;
   margin-top: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: 13.5px;
+  color: var(--mute);
 }
-.ed-kpi-sub {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.4;
+.flip-ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.flip-ctl button {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.flip-ctl button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.flip-legend {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+@media (max-width: 640px) {
+  .flip {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px 0;
+  }
+  .waffle {
+    max-width: 196px;
+  }
 }
 
-/* 4. Editorial Typography & Pull Quotes */
+/* 4. Strip Decorative Layers — Editorial Discipline */
+article h2 {
+  border-left: 0;
+  border-top: 0;
+  padding-left: 0;
+  margin: 56px 0 14px;
+  font-size: 1.6rem;
+  line-height: 1.35;
+}
 article strong {
   font-weight: 700;
-  background-image: linear-gradient(transparent 66%, var(--accent-soft) 66%);
-  padding: 0 2px;
+  background: none;
+  padding: 0;
 }
-article h2[data-sec-num] {
-  position: relative;
-}
-.ed-sec-tag {
-  display: inline-block;
-  margin-right: 8px;
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: var(--note);
-  border: 1px solid var(--line);
-  color: var(--accent-ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72em;
-  font-weight: 700;
-  vertical-align: middle;
-  letter-spacing: 0.04em;
-}
-.summary-box,
-aside.note {
-  border-radius: 14px;
-}
-blockquote {
-  position: relative;
-  margin: 24px 0;
-  padding: 18px 20px 18px 24px;
-  background: var(--note);
-  border-left: 4px solid var(--accent);
-  border-radius: 12px;
-  font-size: 1.02rem;
-  color: var(--ink);
-}
-blockquote::before {
-  content: "“";
-  position: absolute;
-  top: 4px;
-  left: 10px;
-  font-family: Georgia, serif;
-  font-size: 2.2rem;
-  line-height: 1;
-  color: var(--accent);
-  opacity: 0.35;
-}
-table {
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-/* 5. Scroll Reveal Choreography (uses individual `translate` so `transform: translateX(-50%)` on centered figures is never clobbered) */
-.ed-reveal {
-  opacity: 0;
-  translate: 0 16px;
-  transition: opacity 0.55s var(--editorial-ease), translate 0.55s var(--editorial-ease);
-}
-.ed-reveal.is-visible {
-  opacity: 1;
-  translate: 0 0;
-}
-
-/* 6. SVG Replay Micro-bar */
-.ed-svg-bar {
-  display: flex;
-  justify-content: center;
-  margin-top: 10px;
-}
-.ed-replay-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
-}
-.ed-replay-btn:hover {
-  color: var(--accent-ink);
-  border-color: var(--accent);
-}
-
-/* 7. Interactive Data Modules (Perspective Switcher, 12-Region Explorer, Voice Wall) */
-.ed-widget {
-  margin: 28px 0;
-  padding: 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 6px 24px rgba(20, 20, 19, 0.05);
-}
-.ed-widget-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.ed-widget-title {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-.ed-widget-sub {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
-.ed-pill-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.ed-pill-btn {
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s var(--editorial-ease);
-}
-.ed-pill-btn:hover {
-  border-color: var(--accent);
-  color: var(--ink);
-}
-.ed-pill-btn[aria-pressed="true"] {
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
-  color: #ffffff;
-}
-
-/* Perspective Switcher Grid */
-.ed-compare-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-@media (max-width: 600px) {
-  .ed-compare-grid { grid-template-columns: 1fr; }
-}
-.ed-compare-card {
-  background: var(--note);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-}
-.ed-compare-kicker {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-.ed-compare-val {
-  font-family: Georgia, "Noto Serif TC", serif;
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--accent-ink);
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-}
-.ed-compare-card.is-teal .ed-compare-val {
-  color: var(--safe-teal);
-}
-.ed-compare-desc {
-  margin: 6px 0 0;
+article > aside.note:first-child {
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 0 0 12px;
+  margin: 0 0 24px;
   font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--ink);
+  color: var(--mute);
 }
-
-/* 12-Region Interactive Explorer */
-.ed-region-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+section.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 14px 22px 16px;
 }
-.ed-region-row {
-  display: grid;
-  grid-template-columns: 145px 1fr 140px;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-}
-.ed-region-row.is-eastasia {
-  border-color: var(--accent);
-  background: var(--note);
-}
-.ed-region-name {
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--ink);
-}
-.ed-region-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.ed-bar-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-}
-.ed-bar-lbl {
-  width: 42px;
-  flex-shrink: 0;
-  color: var(--muted);
-}
-.ed-bar-track {
-  flex: 1 1 auto;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--code);
-  overflow: hidden;
-}
-.ed-bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width 0.45s var(--editorial-ease);
-}
-.ed-bar-fill.is-slow { background: var(--safe-teal); }
-.ed-bar-fill.is-fast { background: var(--accent); }
-.ed-bar-pct {
-  width: 40px;
-  text-align: right;
-  font-weight: 700;
-  color: var(--ink);
-}
-.ed-region-tag {
-  font-size: 12.5px;
-  color: var(--muted);
-  text-align: right;
-}
-@media (max-width: 640px) {
-  .ed-region-row {
-    grid-template-columns: 1fr auto;
-    gap: 6px 10px;
-    padding: 9px 11px;
-  }
-  .ed-region-name { grid-column: 1; grid-row: 1; }
-  .ed-region-tag { grid-column: 2; grid-row: 1; text-align: right; font-size: 12px; }
-  .ed-region-bars { grid-column: 1 / -1; grid-row: 2; }
-}
-
-/* Voice Wall */
-.ed-voice-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-@media (max-width: 640px) {
-  .ed-voice-grid { grid-template-columns: 1fr; }
-}
-.ed-voice-card {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-}
-.ed-voice-card[hidden] {
+section.summary-card hr {
   display: none;
 }
-.ed-voice-quote {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+figure.hero-figure {
+  margin: 20px 0 32px;
+}
+figure.hero-figure img,
+figure.hero-figure picture img {
+  border-radius: 4px;
+  box-shadow: none;
+  border: 1px solid var(--rule);
+  max-height: 58vh;
+  object-fit: cover;
+}
+html[data-theme="dark"] figure.hero-figure img {
+  filter: brightness(0.88) contrast(1.04);
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) figure.hero-figure img {
+    filter: brightness(0.88) contrast(1.04);
+  }
+}
+figure.section-figure img,
+figure.section-figure svg.ed-inline-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: none;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+.ed-svg-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.ed-replay-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ed-replay-btn:hover {
+  border-color: var(--ink);
+}
+
+/* 5. Dumbbell Charts (12-Region Global & Taiwan Count Mini-Dumbbell) */
+.db-wrap {
+  margin: 32px 0;
+  padding: 18px 0 8px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.db-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
   color: var(--ink);
 }
-.ed-voice-meta {
+.db-legend {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--mute);
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
 }
-.ed-voice-badge {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--note);
-  border: 1px solid var(--line);
-  color: var(--accent-ink);
+.db-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
   font-weight: 600;
+}
+.db-key-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+}
+.db-key-dot.brake {
+  border-radius: 50%;
+  background: var(--brake);
+}
+.db-key-dot.throttle {
+  border-radius: 2px;
+  background: var(--throttle);
+}
+.db {
+  --max: 8.5;
+}
+.db-head,
+.db-row {
+  display: grid;
+  grid-template-columns: 152px 1fr 68px;
+  gap: 12px;
+  align-items: center;
+}
+.db-head {
+  padding-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.db-head-axis {
+  display: flex;
+  justify-content: space-between;
+}
+.db-head-gap {
+  text-align: right;
+}
+.db-row {
+  min-height: 38px;
+  padding: 6px 0;
+  border-top: 1px solid var(--rule);
+}
+.db-name {
+  font-size: 14px;
+  color: var(--ink);
+}
+.db-row.is-note .db-name {
+  font-weight: 700;
+}
+.db-note-txt {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.db-track {
+  position: relative;
+  height: 18px;
+}
+.db-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--rule);
+}
+.db-seg {
+  position: absolute;
+  top: 50%;
+  height: 2.5px;
+  margin-top: -1.25px;
+  background: var(--mute);
+  left: calc(var(--lo) / var(--max) * 100%);
+  width: calc((var(--hi) - var(--lo)) / var(--max) * 100%);
+}
+.db-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  left: calc(var(--v) / var(--max) * 100%);
+}
+.db-dot.brake {
+  border-radius: 50%;
+  background: var(--brake);
+}
+.db-dot.throttle {
+  border-radius: 2px;
+  background: var(--throttle);
+}
+.db-gap {
+  text-align: right;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+.db-row.is-note .db-gap {
+  color: var(--ink);
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .db-head,
+  .db-row {
+    grid-template-columns: 1fr 4.4em;
+    gap: 4px 10px;
+  }
+  .db-head-axis { display: none; }
+  .db-name { grid-column: 1; grid-row: 1; }
+  .db-gap { grid-column: 2; grid-row: 1; }
+  .db-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Preserve Original Table Strictly for Assistive Tech */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  transform: none !important;
+}
+
+/* 6. Editorial Sculptural Pull-Quote */
+blockquote.pull {
+  margin: 44px 0;
+  padding: 20px 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  max-width: 28em;
+}
+blockquote.pull::before {
+  display: none;
+}
+blockquote.pull p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.05rem);
+  line-height: 1.5;
+  color: var(--ink);
+  text-wrap: balance;
+}
+blockquote.pull cite {
+  display: block;
+  margin-top: 12px;
+  font: 400 13.5px/1.5 var(--font-text);
+  color: var(--mute);
+  font-style: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ed-reveal { opacity: 1; translate: none; transition: none; }
-  .ed-progress-fill, .ed-bar-fill, .ed-kpi-card { transition: none; }
+  .waffle i { transition: none; transition-delay: 0ms; }
+}
+
+/* 7. Print Stylesheet */
+@media print {
+  nav.toc,
+  .ed-progress-rail,
+  .ed-nav-tools,
+  .ed-svg-bar,
+  .flip-ctl,
+  .lightbox {
+    display: none !important;
+  }
+  article a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #555;
+    word-break: break-all;
+  }
+  figure,
+  .flip,
+  .db-wrap,
+  blockquote.pull {
+    break-inside: avoid;
+  }
 }
 
 </style>
@@ -671,10 +747,10 @@ table {
 <nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="三十秒版">30秒版</a></li><li><a href="#sec-2" title="談到自己 76% 變好，談到別人 82% 是壞消息">雙重標準</a></li><li><a href="#sec-3" title="有人想踩煞車，有人靠它多打一份工">貧富分歧</a></li><li><a href="#sec-4" title="誰的紅利、誰的失業？自身與他人評價的雙重落差">認知落差</a></li><li><a href="#sec-5" title="不想交給 AI 的禁區，與沒人問卻一直被提起的過度依賴">人性禁區</a></li><li><a href="#sec-6" title="回到台灣：1,470 份公開訪談裡的真實聲音">台灣觀察</a></li><li><a href="#sec-7" title="讀這份報告前，必須看清的四條方法論邊界">方法邊界</a></li><li><a href="#sec-8" title="外部怎麼看這份報告：媒體與技術社群的三種視角">外部視角</a></li><li><a href="#sec-9" title="帶走的事">帶走的事</a></li><li><a href="#sec-10" title="製作說明">製作說明</a></li><li><a href="#sec-11" title="來源清單">來源</a></li></ul></nav>
 <div class="page">
 <header class="hero">
-<p class="eyebrow">深度導讀｜Anthropic Institute 研究解析</p>
+<p class="eyebrow"></p>
 <h1>AI 幫了我，卻害了別人？49 萬份訪談裡的落差</h1>
 <p class="lede">解析 Anthropic Institute 180 國、490,074 份訪談的貧富分歧、第三人稱效應與方法論邊界</p>
-<p class="byline">整理：2026-12-14　資料截至 2026-12-14</p>
+<p class="byline">2026 年 12 月 14 日整理 · AI 撰稿，未經人工逐句校稿（見製作說明）</p>
 </header>
 <main id="main"><article>
 <aside class="note"><p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿；主要數據已對照 Anthropic Institute 官方報告的文字擷取本。</p></aside>
@@ -710,7 +786,7 @@ table {
 <p>訪談題目並未直接詢問是否過度依賴，仍有 <strong>215,038 人</strong>在對話中主動提及「過度依賴 AI」，多數人擔心失去獨立思考能力或人際連結。一位德國家長某晚用 AI 寫睡前故事唸給孩子聽，結果隔天孩子吵著要手機講故事，之後他決定不讓 AI 取代親子時間；日本更有受訪者因為連日常訊息都交給 AI 代回，自省道：「真正的我，最近已經很久沒有出現在世界上了。」</p>
 <hr>
 <h2 id="sec-6">回到台灣：1,470 份公開訪談裡的真實聲音</h2>
-<p>除了報告正文引用的「少子化實驗室儀器」案例，直接拆解 Anthropic 公開釋出的 187,098 份匿名訪談資料集，可以篩出 <strong>1,470 份來自台灣（<code>TW</code>）的對話紀錄</strong>（中文 936 份、英文 500 份）。這批台灣 Claude 用戶一面把 AI 用得很深，一面又對它保持明顯戒心：</p>
+<p>除了報告正文引用的「少子化實驗室儀器」案例，直接拆解 Anthropic 公開釋出的 187,098 份匿名訪談資料集，可以篩出 <strong>1,470 份來自台灣（<code>TW</code>）的對話紀錄</strong>（中文 936 份、英文 500 份、其他語言 34 份）。這批台灣 Claude 用戶一面把 AI 用得很深，一面又對它保持明顯戒心：</p>
 <ul><li><strong>高度偏向軟體與學習的日常用法</strong>：在「最近一次用 AI 做什麼」的標籤統計中，「軟體與自動化」高達 <strong>677 次</strong>（其中軟體開發就佔 618 次），排在後面的則是「學習與研究」（435 次）與「文件與寫作」（305 次）。一位從產業工作 23 年轉戰國中生活科技的教師（<code>r1-01bloepc</code>）就分享，自己靠 AI 把不會寫程式的構想變成手機即時盤點 Python 原型，但也坦言現有工具並沒有針對台灣教師需求做適配，只能靠自己摸索累積經驗。</li><li><strong>想加速又怕失控的拉鋸</strong>：對 Anthropic 的訴求中，台灣樣本提到「更安全地開發 AI」有 479 次、「改善使用管道」412 次（其中要求增加產品功能佔 282 次）；在步調上，提到「為安全而放慢」有 <strong>165 次</strong>、「加速開發與移除限制」有 <strong>152 次</strong>，兩股力量幾乎打平。</li><li><strong>最想守住藝術與人情，最想改變繁瑣工時</strong>：台灣受訪者最不想交給 AI 改變的領域，第一名是<strong>藝術、文化與媒體</strong>（274 次），緊追在後的是人際關係（246 次）與工作經濟（201 次）；背後理由以「人與人的連結」（292 次）和「真實性」（235 次）最多。至於最想交給 AI 幫忙的痛點，第一名是<strong>工作與經濟</strong>（548 次，其中「繁瑣工作與長工時」佔 291 次），再來才是教育（435 次）與政府（338 次）。</li><li><strong>對「外包思考」的本能戒心</strong>：在「不敢用 AI 做什麼」裡，<strong>「讓 AI 單獨決定或行動」</strong>高居第一（408 次，包含未經人類審查就行動 237 次），再來是分享私密敏感資料（319 次）。一位台灣創作者（<code>r1-03cct9vb</code>）坦言，自己趕急件時曾借用 AI 構圖元素重畫，「有點缺乏思考的感覺，讓我很不舒服」；另一位大學生（<code>r1-01cchbqq</code>）則因為無法驗證未知科目的 AI 答案，選擇回頭用紙筆寫筆記，先看過教材再發問。</li></ul>
 <hr>
 <h2 id="sec-7">讀這份報告前，必須看清的四條方法論邊界</h2>
@@ -755,25 +831,48 @@ table {
 })();
 </script>
 <script data-polish>
-/* Anthropic Editorial Interactive System — Vanilla ES6 (No External Deps) */
+/* Independent Editorial Interactive System — Vanilla ES6 */
 (function () {
   "use strict";
 
+  /* 0. Apply saved theme immediately to minimize FOUC */
+  try {
+    var savedEarly = localStorage.getItem("ed-theme");
+    if (savedEarly === "light" || savedEarly === "dark") {
+      document.documentElement.setAttribute("data-theme", savedEarly);
+    }
+  } catch (e) {}
+
   var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var isTranslation = /translation-zh\.html/i.test(window.location.pathname) || !!document.querySelector('a[href="index.html"]');
+  var ogUrlMeta = document.querySelector('meta[property="og:url"]');
+  var ogUrlVal = ogUrlMeta ? ogUrlMeta.getAttribute("content") || "" : "";
+  var isTranslation = /translation-zh\.html/i.test(window.location.pathname) || /translation-zh\.html/i.test(ogUrlVal);
   var isGuide = !!document.getElementById("sec-3") && !isTranslation;
 
-  /* 1. Theme Toggle (Light / Dark) */
-  function initTheme() {
+  /* 1. Sync Ink Favicon to match independent identity */
+  function syncFavicon() {
+    var link = document.querySelector('link[rel="icon"]');
+    if (!link) return;
+    link.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1b19'/%3E%3Crect x='14' y='16' width='16' height='32' fill='%23f3f4f1'/%3E%3Crect x='34' y='16' width='16' height='32' fill='none' stroke='%23f3f4f1' stroke-width='3'/%3E%3C/svg%3E";
+  }
+
+  /* 2. Theme Toggle & Grid-Aligned TOC Utility Bar */
+  function initNavAndTheme() {
     var root = document.documentElement;
     var saved = null;
     try { saved = localStorage.getItem("ed-theme"); } catch (e) {}
     var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     var current = saved || (sysDark ? "dark" : "light");
-    if (saved) root.setAttribute("data-theme", saved);
 
     var toc = document.querySelector("nav.toc");
     if (!toc) return;
+    var ul = toc.querySelector("ul");
+    if (!ul) return;
+
+    var inner = document.createElement("div");
+    inner.className = "ed-toc-inner";
+    toc.insertBefore(inner, ul);
+    inner.appendChild(ul);
 
     var tools = document.createElement("div");
     tools.className = "ed-nav-tools";
@@ -782,11 +881,11 @@ table {
     editionLink.className = "ed-edition-link";
     if (isTranslation) {
       editionLink.href = "index.html";
-      editionLink.innerHTML = '<span>←</span><span class="ed-full-lbl">回</span><span>導讀</span>';
+      editionLink.textContent = "← 深度導讀";
       editionLink.setAttribute("aria-label", "切換至深度導讀頁");
     } else {
       editionLink.href = "translation-zh.html";
-      editionLink.innerHTML = '<span>譯</span><span class="ed-full-lbl">文版</span>';
+      editionLink.textContent = "原文譯本";
       editionLink.setAttribute("aria-label", "切換至全文譯本頁");
     }
 
@@ -796,7 +895,7 @@ table {
     function syncBtn(theme) {
       var isDark = theme === "dark";
       themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
-      themeBtn.setAttribute("aria-label", isDark ? "切換為淺色暖紙模式" : "切換為深色夜讀模式");
+      themeBtn.setAttribute("aria-label", isDark ? "切換為淺色紙張模式" : "切換為深色夜讀模式");
       themeBtn.textContent = isDark ? "☀︎" : "☾";
     }
     syncBtn(current);
@@ -811,10 +910,10 @@ table {
 
     tools.appendChild(editionLink);
     tools.appendChild(themeBtn);
-    toc.appendChild(tools);
+    inner.appendChild(tools);
   }
 
-  /* 2. Top Reading Progress Rail */
+  /* 3. Top Reading Progress Hairline */
   function initProgressRail() {
     var rail = document.createElement("div");
     rail.className = "ed-progress-rail";
@@ -841,22 +940,22 @@ table {
     update();
   }
 
-  /* 3. TOC Active Section Highlight & Auto-Center */
+  /* 4. Scroll-Position TOC Tracking (Reliable on jump links, End key, programmatic scroll) */
   function initTocHighlight() {
     var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc ul a[href^='#']"));
     var headings = links.map(function (a) {
       return document.getElementById(a.getAttribute("href").slice(1));
     }).filter(Boolean);
-    if (!headings.length || !("IntersectionObserver" in window)) return;
+    if (!headings.length) return;
 
-    var activeId = headings[0].id;
+    var activeId = "";
     function setActive(id) {
-      if (!id) return;
+      if (!id || id === activeId) return;
       activeId = id;
       links.forEach(function (a) {
         var match = a.getAttribute("href") === "#" + id;
         a.classList.toggle("toc-active", match);
-        if (match && a.scrollIntoView) {
+        if (match) {
           var ul = a.closest("ul");
           if (ul && ul.scrollWidth > ul.clientWidth) {
             var left = a.offsetLeft - ul.clientWidth / 2 + a.offsetWidth / 2;
@@ -865,166 +964,138 @@ table {
         }
       });
     }
-    setActive(activeId);
 
-    var io = new IntersectionObserver(function (entries) {
-      var visible = entries.filter(function (e) { return e.isIntersecting; });
-      if (visible.length) {
-        visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
-        setActive(visible[0].target.id);
+    var ticking = false;
+    function pick() {
+      ticking = false;
+      var line = window.innerHeight * 0.25;
+      var cur = headings[0];
+      for (var i = 0; i < headings.length; i++) {
+        if (headings[i].getBoundingClientRect().top <= line) {
+          cur = headings[i];
+        } else {
+          break;
+        }
       }
-    }, { rootMargin: "-18% 0px -70% 0px", threshold: 0 });
-
-    headings.forEach(function (h) { io.observe(h); });
-  }
-
-  /* 4. Chapter Numeral Badges & Scroll Reveal */
-  function initEditorialPolish() {
-    var h2s = Array.prototype.slice.call(document.querySelectorAll("article h2[id^='sec-']"));
-    h2s.forEach(function (h2, idx) {
-      h2.setAttribute("data-sec-num", String(idx + 1).padStart(2, "0"));
-      var badge = document.createElement("span");
-      badge.className = "ed-sec-tag";
-      badge.textContent = String(idx + 1).padStart(2, "0");
-      h2.prepend(badge);
-    });
-
-    var targets = Array.prototype.slice.call(document.querySelectorAll("article h2, article figure, article blockquote, article aside.note, .ed-widget"));
-    if (!("IntersectionObserver" in window) || prefersReduced) {
-      targets.forEach(function (el) { el.classList.add("is-visible"); });
-      return;
+      if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4)) {
+        cur = headings[headings.length - 1];
+      }
+      setActive(cur.id);
     }
 
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-visible");
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-
-    targets.forEach(function (el) {
-      el.classList.add("ed-reveal");
-      io.observe(el);
-    });
-  }
-
-  /* 5. SVG Replay Micro-bar */
-  function initSvgReplay() {
-    var imgs = Array.prototype.slice.call(document.querySelectorAll("figure.section-figure img[src$='.svg']"));
-    imgs.forEach(function (img) {
-      var fig = img.closest("figure");
-      if (!fig) return;
-      var bar = document.createElement("div");
-      bar.className = "ed-svg-bar";
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "ed-replay-btn";
-      btn.textContent = "↻ 重播圖表動畫";
-      var replaySvg = function () {
-        var pic = img.closest("picture");
-        var sources = pic ? Array.prototype.slice.call(pic.querySelectorAll("source")) : [];
-        var stamp = "r=" + Date.now();
-        sources.forEach(function (s) {
-          var base = s.getAttribute("srcset").split("?")[0];
-          s.setAttribute("srcset", base + "?" + stamp);
-        });
-        var baseImg = img.getAttribute("src").split("?")[0];
-        img.setAttribute("src", baseImg + "?" + stamp);
-      };
-      btn.addEventListener("click", replaySvg);
-      if (!prefersReduced && "IntersectionObserver" in window) {
-        var played = false;
-        var svgIo = new IntersectionObserver(function (entries) {
-          if (!played && entries.some(function (e) { return e.isIntersecting; })) {
-            played = true;
-            svgIo.disconnect();
-            if (img.complete) replaySvg();
-          }
-        }, { threshold: 0.25 });
-        svgIo.observe(fig);
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(pick);
       }
-      bar.appendChild(btn);
-      var cap = fig.querySelector("figcaption");
-      if (cap) fig.insertBefore(bar, cap);
-      else fig.appendChild(bar);
+    }, { passive: true });
+    window.addEventListener("hashchange", function () {
+      window.setTimeout(pick, 60);
     });
+    pick();
   }
 
-  /* 6. Hero 4-KPI Bento Strip (Guide Only) */
-  function initHeroBento() {
+  /* 5. Hero 10x10 Waffle Flip — Single Signature Interactive Moment (Guide Only) */
+  function initHeroWaffle() {
     if (!isGuide) return;
     var hero = document.querySelector("header.hero");
     if (!hero) return;
 
-    var kpis = [
-      { target: 490074, suffix: "", label: "全球開放式訪談", sub: "180 國・總時長逾 14 年", teal: false },
-      { target: 76, suffix: "%", label: "談自身經濟正面", sub: "對照談「他人」82% 負面", teal: true },
-      { target: 215038, suffix: "", label: "主動提過度依賴", sub: "訪談未直接詢問卻湧現", teal: false },
-      { target: 1470, suffix: "", label: "台灣公開樣本數", sub: "中 936・英 500 份實測", teal: true }
-    ];
+    var DATA = {
+      self: {
+        n: 76,
+        txt: "談到「自己」的經濟影響時說變好",
+        base: "分母：22,285 則自身經濟敘述（剩餘 24% 稱受損）"
+      },
+      others: {
+        n: 82,
+        txt: "談到「周遭他人」的經濟影響時說受損",
+        base: "分母：9,062 則他人經濟敘述（剩餘 18% 稱變好）"
+      }
+    };
 
-    var grid = document.createElement("div");
-    grid.className = "ed-kpi-bento";
-    grid.setAttribute("aria-label", "核心數據摘要");
+    var fig = document.createElement("figure");
+    fig.className = "flip";
+    fig.setAttribute("data-view", "self");
+    fig.setAttribute("aria-labelledby", "flip-cap");
 
-    kpis.forEach(function (item) {
-      var card = document.createElement("div");
-      card.className = "ed-kpi-card" + (item.teal ? " is-teal" : "");
-      var numEl = document.createElement("span");
-      numEl.className = "ed-kpi-num";
-      numEl.textContent = prefersReduced ? item.target.toLocaleString("en-US") + item.suffix : "0" + item.suffix;
-      numEl.setAttribute("data-target", String(item.target));
-      numEl.setAttribute("data-suffix", item.suffix);
+    var waffle = document.createElement("div");
+    waffle.className = "waffle";
+    waffle.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < 100; i++) {
+      var cell = document.createElement("i");
+      cell.style.setProperty("--i", String(i));
+      waffle.appendChild(cell);
+    }
 
-      var lbl = document.createElement("span");
-      lbl.className = "ed-kpi-label";
-      lbl.textContent = item.label;
+    var body = document.createElement("div");
+    body.className = "flip-body";
 
-      var sub = document.createElement("span");
-      sub.className = "ed-kpi-sub";
-      sub.textContent = item.sub;
+    var cap = document.createElement("figcaption");
+    cap.id = "flip-cap";
+    cap.setAttribute("aria-live", "polite");
 
-      card.appendChild(numEl);
-      card.appendChild(lbl);
-      card.appendChild(sub);
-      grid.appendChild(card);
+    var pctEl = document.createElement("span");
+    pctEl.className = "num flip-pct";
+    var txtEl = document.createElement("span");
+    txtEl.className = "flip-txt";
+    var nEl = document.createElement("span");
+    nEl.className = "num flip-n";
+
+    cap.appendChild(pctEl);
+    cap.appendChild(txtEl);
+    cap.appendChild(nEl);
+
+    var ctl = document.createElement("div");
+    ctl.className = "flip-ctl";
+
+    var btnSelf = document.createElement("button");
+    btnSelf.type = "button";
+    btnSelf.setAttribute("data-v", "self");
+    btnSelf.textContent = "談自己（76%）";
+
+    var btnOthers = document.createElement("button");
+    btnOthers.type = "button";
+    btnOthers.setAttribute("data-v", "others");
+    btnOthers.textContent = "談別人（82%）";
+
+    ctl.appendChild(btnSelf);
+    ctl.appendChild(btnOthers);
+
+    var legend = document.createElement("p");
+    legend.className = "flip-legend";
+    legend.textContent = "每一格代表 1%：實心為說變好、斜線為說受損；兩組分母不同，請對照第 7 章方法論邊界。";
+
+    body.appendChild(cap);
+    body.appendChild(ctl);
+    body.appendChild(legend);
+    fig.appendChild(waffle);
+    fig.appendChild(body);
+
+    function setView(v) {
+      var d = DATA[v];
+      fig.setAttribute("data-view", v);
+      Array.prototype.forEach.call(waffle.children, function (c, idx) {
+        c.classList.toggle("on", idx < d.n);
+      });
+      pctEl.textContent = d.n + "%";
+      txtEl.textContent = d.txt;
+      nEl.textContent = d.base;
+      btnSelf.setAttribute("aria-pressed", v === "self" ? "true" : "false");
+      btnOthers.setAttribute("aria-pressed", v === "others" ? "true" : "false");
+    }
+
+    ctl.addEventListener("click", function (e) {
+      var v = e.target && e.target.getAttribute("data-v");
+      if (v && DATA[v]) setView(v);
     });
 
-    var heroFig = hero.querySelector("figure.hero-figure");
-    if (heroFig) hero.insertBefore(grid, heroFig);
-    else hero.appendChild(grid);
-
-    if (prefersReduced || !("IntersectionObserver" in window)) return;
-    var animated = false;
-    var io = new IntersectionObserver(function (entries) {
-      if (animated) return;
-      if (entries.some(function (e) { return e.isIntersecting; })) {
-        animated = true;
-        io.disconnect();
-        var nums = grid.querySelectorAll(".ed-kpi-num");
-        var start = performance.now();
-        var dur = 950;
-        function step(now) {
-          var t = Math.min(1, (now - start) / dur);
-          var ease = 1 - Math.pow(1 - t, 3);
-          nums.forEach(function (el) {
-            var target = Number(el.getAttribute("data-target"));
-            var suffix = el.getAttribute("data-suffix") || "";
-            var val = Math.round(target * ease);
-            el.textContent = val.toLocaleString("en-US") + suffix;
-          });
-          if (t < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
-    }, { threshold: 0.2 });
-    io.observe(grid);
+    hero.appendChild(fig);
+    setView("self");
   }
 
-  /* 7. Interactive 12-Region Explorer (Replaces Horizontal Scroll Table) */
-  function initRegionExplorer() {
+  /* 6. 12-Region Dumbbell Chart (Preserves Original Table via .sr-only) */
+  function initRegionDumbbell() {
     if (!isGuide) return;
     var sec3 = document.getElementById("sec-3");
     if (!sec3) return;
@@ -1036,174 +1107,99 @@ table {
     }
     if (!tableWrap) return;
 
-    var rows = Array.prototype.slice.call(tableWrap.querySelectorAll("tbody tr")).map(function (tr, idx) {
+    var rows = Array.prototype.slice.call(tableWrap.querySelectorAll("tbody tr")).map(function (tr) {
       var cells = tr.querySelectorAll("td");
       var slow = parseFloat(cells[1].textContent);
       var fast = parseFloat(cells[2].textContent);
       return {
-        idx: idx,
         region: cells[0].textContent.trim(),
         slow: isNaN(slow) ? 0 : slow,
-        fast: isNaN(fast) ? 0 : fast,
-        summary: cells[3].textContent.trim()
+        fast: isNaN(fast) ? 0 : fast
       };
     });
     if (!rows.length) return;
 
-    var widget = document.createElement("section");
-    widget.className = "ed-widget";
-    widget.setAttribute("aria-label", "全球 12 區 AI 開發步調互動探索器");
+    var maxVal = Math.ceil(Math.max.apply(null, rows.map(function (r) {
+      return Math.max(r.slow, r.fast);
+    })) + 0.5);
+
+    var wrap = document.createElement("section");
+    wrap.className = "db-wrap";
+    wrap.setAttribute("aria-hidden", "true");
+
+    var h = document.createElement("h3");
+    h.className = "db-title";
+    h.textContent = "12 個地區裡，只有東亞明顯偏向加速";
+
+    var leg = document.createElement("div");
+    leg.className = "db-legend";
+    leg.innerHTML =
+      '<span class="db-key"><i class="db-key-dot brake"></i>希望放慢或暫停（%）</span>' +
+      '<span class="db-key"><i class="db-key-dot throttle"></i>希望加速開發（%）</span>' +
+      '<span>右欄 = 加速 − 放慢（百分點），依落差由高到低排列</span>';
+
+    var chart = document.createElement("div");
+    chart.className = "db";
+    chart.style.setProperty("--max", String(maxVal));
 
     var head = document.createElement("div");
-    head.className = "ed-widget-head";
-    head.innerHTML = '<div><h3 class="ed-widget-title">全球 12 區開發步調互動排序</h3><p class="ed-widget-sub">點選排序維度，比較各區「放慢／暫停」與「加速開發」比例（手機端自動轉為零橫滑卡片）</p></div>';
+    head.className = "db-head";
+    head.innerHTML =
+      '<span>地區</span>' +
+      '<span class="db-head-axis num"><span>0%</span><span>' + (maxVal / 2).toFixed(1) + '%</span><span>' + maxVal.toFixed(1) + '%</span></span>' +
+      '<span class="db-head-gap">落差</span>';
+    chart.appendChild(head);
 
-    var controls = document.createElement("div");
-    controls.className = "ed-pill-group";
-    var modes = [
-      { key: "fast", label: "依加速開發 ↓" },
-      { key: "slow", label: "依放慢／暫停 ↓" },
-      { key: "gap", label: "依加速−放慢落差" }
-    ];
-    var activeMode = "fast";
+    rows.sort(function (a, b) { return (b.fast - b.slow) - (a.fast - a.slow); }).forEach(function (r) {
+      var row = document.createElement("div");
+      var isNote = r.region === "東亞" || r.region === "大洋洲";
+      row.className = "db-row" + (isNote ? " is-note" : "");
+      row.style.setProperty("--lo", String(Math.min(r.slow, r.fast)));
+      row.style.setProperty("--hi", String(Math.max(r.slow, r.fast)));
 
-    var list = document.createElement("div");
-    list.className = "ed-region-list";
+      var nameEl = document.createElement("span");
+      nameEl.className = "db-name";
+      nameEl.textContent = r.region;
+      if (r.region === "東亞") {
+        var noteEa = document.createElement("span");
+        noteEa.className = "db-note-txt";
+        noteEa.textContent = "加速派全球最高（8.0% vs 2.3%），多提缺工";
+        nameEl.appendChild(noteEa);
+      } else if (r.region === "大洋洲") {
+        var noteOc = document.createElement("span");
+        noteOc.className = "db-note-txt";
+        noteOc.textContent = "放慢派全球最高（6.8% vs 3.3%）";
+        nameEl.appendChild(noteOc);
+      }
 
-    function render(mode) {
-      activeMode = mode;
-      Array.prototype.forEach.call(controls.children, function (btn) {
-        btn.setAttribute("aria-pressed", btn.getAttribute("data-mode") === mode ? "true" : "false");
-      });
-      var sorted = rows.slice().sort(function (a, b) {
-        if (mode === "slow") return b.slow - a.slow;
-        if (mode === "gap") return (b.fast - b.slow) - (a.fast - a.slow);
-        return b.fast - a.fast;
-      });
-      list.innerHTML = "";
-      sorted.forEach(function (r) {
-        var row = document.createElement("div");
-        row.className = "ed-region-row" + (r.region === "東亞" ? " is-eastasia" : "");
-        var slowW = Math.min(100, (r.slow / 8.5) * 100).toFixed(1);
-        var fastW = Math.min(100, (r.fast / 8.5) * 100).toFixed(1);
-        row.innerHTML =
-          '<div class="ed-region-name">' + r.region + (r.region === "東亞" ? " ★" : "") + "</div>" +
-          '<div class="ed-region-bars">' +
-            '<div class="ed-bar-line"><span class="ed-bar-lbl">放慢</span><div class="ed-bar-track"><div class="ed-bar-fill is-slow" style="width:' + slowW + '%"></div></div><span class="ed-bar-pct">' + r.slow.toFixed(1) + "%</span></div>" +
-            '<div class="ed-bar-line"><span class="ed-bar-lbl">加速</span><div class="ed-bar-track"><div class="ed-bar-fill is-fast" style="width:' + fastW + '%"></div></div><span class="ed-bar-pct">' + r.fast.toFixed(1) + "%</span></div>" +
-          "</div>" +
-          '<div class="ed-region-tag">' + r.summary + "</div>";
-        list.appendChild(row);
-      });
-    }
+      var track = document.createElement("span");
+      track.className = "db-track";
+      track.innerHTML =
+        '<i class="db-seg"></i>' +
+        '<i class="db-dot brake" style="--v:' + r.slow + '" title="放慢 ' + r.slow.toFixed(1) + '%"></i>' +
+        '<i class="db-dot throttle" style="--v:' + r.fast + '" title="加速 ' + r.fast.toFixed(1) + '%"></i>';
 
-    modes.forEach(function (m) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "ed-pill-btn";
-      btn.setAttribute("data-mode", m.key);
-      btn.textContent = m.label;
-      btn.addEventListener("click", function () { render(m.key); });
-      controls.appendChild(btn);
+      var gap = r.fast - r.slow;
+      var gapEl = document.createElement("span");
+      gapEl.className = "db-gap num";
+      gapEl.textContent = (gap > 0 ? "+" : "") + gap.toFixed(1);
+
+      row.appendChild(nameEl);
+      row.appendChild(track);
+      row.appendChild(gapEl);
+      chart.appendChild(row);
     });
 
-    head.appendChild(controls);
-    widget.appendChild(head);
-    widget.appendChild(list);
-    tableWrap.parentNode.replaceChild(widget, tableWrap);
-    render(activeMode);
+    wrap.appendChild(h);
+    wrap.appendChild(leg);
+    wrap.appendChild(chart);
+
+    tableWrap.classList.add("sr-only");
+    tableWrap.parentNode.insertBefore(wrap, tableWrap);
   }
 
-  /* 8. Perspective Switcher (Self vs Others / Global vs Taiwan) */
-  function initPerspectiveSwitcher() {
-    if (!isGuide) return;
-    var sec4 = document.getElementById("sec-4");
-    if (!sec4) return;
-    var anchor = sec4.nextElementSibling;
-    while (anchor && anchor.tagName !== "P") anchor = anchor.nextElementSibling;
-    if (!anchor) return;
-
-    var views = {
-      selfVsOthers: {
-        title: "雙重視角切換：談自己 vs. 談別人",
-        sub: "同樣是 AI 工具，當受訪者切換「自身經驗」與「觀察他人」時，正負評價瞬間反轉",
-        cards: [
-          { kicker: "談及「自己」經濟影響（22,285 則）", val: "76% 正面", desc: "多數受訪者感受到省時、增產或跨界接案紅利；學生看自身學習也有 74% 認為有幫助。", teal: true },
-          { kicker: "談及「周遭他人」經濟影響（9,062 則）", val: "82% 負面", desc: "講負面故事時提起「他人或整體 AI」比例達 24%（正面 6 倍）；教師看學生僅 14% 正面。", teal: false }
-        ]
-      },
-      globalVsTw: {
-        title: "尺度切換：全球全體 vs. 台灣公開樣本",
-        sub: "比對 Anthropic 報告全體母體（490,074 份）與公開子集內的台灣受訪者（1,470 份）",
-        cards: [
-          { kicker: "全球報告訴求主軸（490,074 份）", val: "安全 32% / 管道 27%", desc: "高收入國家顯著偏好放慢安全（r = 0.886）；東亞整體則是 8.0% 加速對 2.3% 放慢。", teal: true },
-          { kicker: "台灣公開樣本實測（TW，n = 1,470）", val: "放慢 165 vs 加速 152", desc: "軟體與自動化 677 次高居用法第一；最想守住藝術文化（274 次），最想改繁瑣工時（291 次）。", teal: false }
-        ]
-      }
-    };
-
-    var widget = document.createElement("section");
-    widget.className = "ed-widget";
-    widget.setAttribute("aria-label", "互動視角對照切換器");
-
-    var head = document.createElement("div");
-    head.className = "ed-widget-head";
-    var titleBox = document.createElement("div");
-    var titleEl = document.createElement("h3");
-    titleEl.className = "ed-widget-title";
-    var subEl = document.createElement("p");
-    subEl.className = "ed-widget-sub";
-    titleBox.appendChild(titleEl);
-    titleBox.appendChild(subEl);
-
-    var btns = document.createElement("div");
-    btns.className = "ed-pill-group";
-    var b1 = document.createElement("button");
-    b1.type = "button";
-    b1.className = "ed-pill-btn";
-    b1.textContent = "自我 vs. 他人";
-    var b2 = document.createElement("button");
-    b2.type = "button";
-    b2.className = "ed-pill-btn";
-    b2.textContent = "全球 vs. 台灣";
-    btns.appendChild(b1);
-    btns.appendChild(b2);
-
-    head.appendChild(titleBox);
-    head.appendChild(btns);
-
-    var grid = document.createElement("div");
-    grid.className = "ed-compare-grid";
-
-    function show(key) {
-      var v = views[key];
-      b1.setAttribute("aria-pressed", key === "selfVsOthers" ? "true" : "false");
-      b2.setAttribute("aria-pressed", key === "globalVsTw" ? "true" : "false");
-      titleEl.textContent = v.title;
-      subEl.textContent = v.sub;
-      grid.innerHTML = "";
-      v.cards.forEach(function (c) {
-        var card = document.createElement("div");
-        card.className = "ed-compare-card" + (c.teal ? " is-teal" : "");
-        card.innerHTML =
-          '<div class="ed-compare-kicker">' + c.kicker + "</div>" +
-          '<div class="ed-compare-val">' + c.val + "</div>" +
-          '<p class="ed-compare-desc">' + c.desc + "</p>";
-        grid.appendChild(card);
-      });
-    }
-
-    b1.addEventListener("click", function () { show("selfVsOthers"); });
-    b2.addEventListener("click", function () { show("globalVsTw"); });
-
-    widget.appendChild(head);
-    widget.appendChild(grid);
-    anchor.parentNode.insertBefore(widget, anchor.nextSibling);
-    show("selfVsOthers");
-  }
-
-  /* 9. Verified Voice Wall (Guide Only, Strict Verified Quotes) */
-  function initVoiceWall() {
+  /* 7. Taiwan Mini-Dumbbell in #sec-6 (Own Count Axis, Apples-to-Apples) */
+  function initTaiwanDumbbell() {
     if (!isGuide) return;
     var sec6 = document.getElementById("sec-6");
     if (!sec6) return;
@@ -1211,83 +1207,120 @@ table {
     while (anchor && anchor.tagName !== "UL") anchor = anchor.nextElementSibling;
     if (!anchor) return;
 
-    var quotes = [
-      { cat: "tw", badge: "台灣現場", who: "台灣實驗室受訪者（報告正文引用）", text: "「希望 AI 來操作實驗室儀器，因為少子化正讓實驗室人力越來越少。」" },
-      { cat: "tw", badge: "台灣現場", who: "台灣創作者 r1-03cct9vb（TW 公開樣本）", text: "趕急件時曾借用 AI 構圖元素重畫，坦言「有點缺乏思考的感覺，讓我很不舒服」。" },
-      { cat: "tw", badge: "台灣現場", who: "台灣大學生 r1-01cchbqq（TW 公開樣本）", text: "因無法驗證未知科目的 AI 答案，選擇回頭用紙筆寫筆記，先看過教材再發問。" },
-      { cat: "gap", badge: "第三人稱", who: "伊拉克英文老師（報告正文引用）", text: "「學生以為自己在進步，老師看到更漂亮的作業，大家都開心——直到沒有工具的那一天。」" },
-      { cat: "econ", badge: "經濟與開發", who: "98% 靠 AI 寫碼的創辦人（報告正文引用）", text: "「我不敢相信我會這樣說，但請慢下來。」" },
-      { cat: "redline", badge: "創作與依賴", who: "日本受訪者（報告正文引用）", text: "因日常訊息也交給 AI 代回而自省：「真正的我，最近已經很久沒有出現在世界上了。」" }
-    ];
+    var wrap = document.createElement("section");
+    wrap.className = "db-wrap";
+    wrap.setAttribute("aria-label", "台灣公開樣本開發步調對照");
 
-    var cats = [
-      { key: "all", label: "全部 6 則" },
-      { key: "tw", label: "台灣現場" },
-      { key: "gap", label: "第三人稱" },
-      { key: "econ", label: "經濟與開發" },
-      { key: "redline", label: "創作與依賴" }
-    ];
+    var h = document.createElement("h3");
+    h.className = "db-title";
+    h.textContent = "台灣公開樣本裡，要求放慢與加速的聲音幾乎打平";
 
-    var widget = document.createElement("section");
-    widget.className = "ed-widget";
-    widget.setAttribute("aria-label", "實證訪談聲音牆");
+    var leg = document.createElement("div");
+    leg.className = "db-legend";
+    leg.innerHTML =
+      '<span class="db-key"><i class="db-key-dot brake"></i>為安全放慢（165 次）</span>' +
+      '<span class="db-key"><i class="db-key-dot throttle"></i>加速開發與移除限制（152 次）</span>' +
+      '<span class="num">資料來源：TW 公開子集 n = 1,470（中文 936、英文 500、其他語言 34 份）</span>';
 
-    var head = document.createElement("div");
-    head.className = "ed-widget-head";
-    head.innerHTML = '<div><h3 class="ed-widget-title">實證聲音牆：公開訪談裡的真實切面</h3><p class="ed-widget-sub">全數取自 Anthropic 官方報告引述與 TW 公開逐字稿（附對應代碼），依主題篩選</p></div>';
+    var chart = document.createElement("div");
+    chart.className = "db";
+    chart.style.setProperty("--max", "200");
 
-    var chips = document.createElement("div");
-    chips.className = "ed-pill-group";
+    var row = document.createElement("div");
+    row.className = "db-row is-note";
+    row.style.setProperty("--lo", "152");
+    row.style.setProperty("--hi", "165");
+    row.innerHTML =
+      '<span class="db-name">台灣公開子集<span class="db-note-txt">以標籤出現次數計算（非全體 49 萬母體百分比）</span></span>' +
+      '<span class="db-track"><i class="db-seg"></i><i class="db-dot brake" style="--v:165"></i><i class="db-dot throttle" style="--v:152"></i></span>' +
+      '<span class="db-gap num">−13 次</span>';
 
-    var grid = document.createElement("div");
-    grid.className = "ed-voice-grid";
+    chart.appendChild(row);
+    wrap.appendChild(h);
+    wrap.appendChild(leg);
+    wrap.appendChild(chart);
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+  }
 
-    var cards = quotes.map(function (q) {
-      var card = document.createElement("article");
-      card.className = "ed-voice-card";
-      card.setAttribute("data-cat", q.cat);
-      card.innerHTML =
-        '<p class="ed-voice-quote">' + q.text + "</p>" +
-        '<div class="ed-voice-meta"><span>' + q.who + '</span><span class="ed-voice-badge">' + q.badge + "</span></div>";
-      grid.appendChild(card);
-      return card;
-    });
-
-    function filter(key) {
-      Array.prototype.forEach.call(chips.children, function (btn) {
-        btn.setAttribute("aria-pressed", btn.getAttribute("data-cat") === key ? "true" : "false");
-      });
-      cards.forEach(function (c) {
-        c.hidden = key !== "all" && c.getAttribute("data-cat") !== key;
-      });
+  /* 8. Sculptural Pull-Quote in #sec-5 (Replaces Repetitive 6-Card Voice Wall) */
+  function initPullQuote() {
+    if (!isGuide) return;
+    var sec5 = document.getElementById("sec-5");
+    if (!sec5) return;
+    var lastP = null;
+    var el = sec5.nextElementSibling;
+    while (el && el.tagName !== "H2" && el.tagName !== "HR") {
+      if (el.tagName === "P") lastP = el;
+      el = el.nextElementSibling;
     }
+    if (!lastP) return;
 
-    cats.forEach(function (c) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "ed-pill-btn";
-      btn.setAttribute("data-cat", c.key);
-      btn.textContent = c.label;
-      btn.addEventListener("click", function () { filter(c.key); });
-      chips.appendChild(btn);
+    var bq = document.createElement("blockquote");
+    bq.className = "pull";
+    bq.innerHTML =
+      '<p>「真正的我，最近已經很久沒有出現在世界上了。」</p>' +
+      '<cite>日本受訪者，因連日常訊息都交給 AI 代回而自省（Anthropic Institute 報告正文引用）</cite>';
+    lastP.parentNode.insertBefore(bq, lastP.nextSibling);
+  }
+
+  /* 9. Inline SVG Hydration & Clean .play Replay (No Cache Busting) */
+  function initInlineSvgs() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("figure.section-figure img[src$='.svg']"));
+    imgs.forEach(function (img) {
+      var fig = img.closest("figure");
+      var pic = img.closest("picture");
+      if (!fig || !pic) return;
+
+      var isMobile = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+      var srcEl = pic.querySelector("source");
+      var targetSrc = (isMobile && srcEl && srcEl.getAttribute("srcset")) ? srcEl.getAttribute("srcset") : img.getAttribute("src");
+      if (!targetSrc || !window.fetch) return;
+
+      fetch(targetSrc).then(function (r) {
+        if (!r.ok) throw new Error("SVG fetch failed");
+        return r.text();
+      }).then(function (svgText) {
+        var holder = document.createElement("div");
+        holder.innerHTML = svgText;
+        var svg = holder.querySelector("svg");
+        if (!svg) return;
+        svg.classList.add("ed-inline-svg");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", img.getAttribute("alt") || "");
+        pic.replaceWith(svg);
+
+        if (!prefersReduced) {
+          var bar = document.createElement("div");
+          bar.className = "ed-svg-bar";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ed-replay-btn";
+          btn.textContent = "重播";
+          btn.addEventListener("click", function () {
+            var clone = svg.cloneNode(true);
+            svg.parentNode.replaceChild(clone, svg);
+            svg = clone;
+          });
+          bar.appendChild(btn);
+          var cap = fig.querySelector("figcaption");
+          if (cap) fig.insertBefore(bar, cap);
+          else fig.appendChild(bar);
+        }
+      }).catch(function () {
+        /* Fallback cleanly to native <picture><img> when offline / file:// */
+      });
     });
-
-    head.appendChild(chips);
-    widget.appendChild(head);
-    widget.appendChild(grid);
-    anchor.parentNode.insertBefore(widget, anchor.nextSibling);
-    filter("all");
   }
 
   function boot() {
-    initTheme();
+    syncFavicon();
+    initNavAndTheme();
     initProgressRail();
-    initHeroBento();
-    initRegionExplorer();
-    initPerspectiveSwitcher();
-    initVoiceWall();
-    initSvgReplay();
-    initEditorialPolish();
+    initHeroWaffle();
+    initRegionDumbbell();
+    initTaiwanDumbbell();
+    initPullQuote();
+    initInlineSvgs();
     initTocHighlight();
   }
 
