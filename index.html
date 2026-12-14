@@ -407,15 +407,15 @@ table {
   overflow: hidden;
 }
 
-/* 5. Scroll Reveal Choreography */
+/* 5. Scroll Reveal Choreography (uses individual `translate` so `transform: translateX(-50%)` on centered figures is never clobbered) */
 .ed-reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.55s var(--editorial-ease), transform 0.55s var(--editorial-ease);
+  translate: 0 16px;
+  transition: opacity 0.55s var(--editorial-ease), translate 0.55s var(--editorial-ease);
 }
 .ed-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
 }
 
 /* 6. SVG Replay Micro-bar */
@@ -660,7 +660,7 @@ table {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ed-reveal { opacity: 1; transform: none; transition: none; }
+  .ed-reveal { opacity: 1; translate: none; transition: none; }
   .ed-progress-fill, .ed-bar-fill, .ed-kpi-card { transition: none; }
 }
 
