@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>五十萬人對 AI 的真實期待（非官方繁中譯文）</title>
+<meta name="description" content="Anthropic Institute《What half a million people want from AI》完整中文譯本">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="五十萬人對 AI 的真實期待（非官方繁中譯文）">
+<meta property="og:description" content="Anthropic Institute《What half a million people want from AI》完整中文譯本">
+<meta property="og:image" content="https://lushinshang.github.io/anthropic-your-thoughts-on-ai/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="五十萬人對 AI 的真實期待（非官方繁中譯文）">
+<meta name="twitter:description" content="Anthropic Institute《What half a million people want from AI》完整中文譯本">
+<meta name="twitter:image" content="https://lushinshang.github.io/anthropic-your-thoughts-on-ai/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/anthropic-your-thoughts-on-ai/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: custom */
+:root{--bg:#faf9f5;--surface:#ffffff;--ink:#141413;--muted:#6c6a64;--line:#e6dfd8;--accent:#cc785c;--accent-ink:#9c4b32;--note:#f5f0e8;--code:#efe9de;--link:#9c4b32;--card:#f5f0e8;--card-line:#e6dfd8;--shadow:0 6px 24px rgba(40,30,10,.08);--th-signal:#cc785c;--th-on-accent:#111111;--th-font-body:-apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;--th-font-display:Georgia, "Noto Serif TC", "Songti TC", "PingFang TC", sans-serif;--th-h1-weight:600;}
+@media (prefers-color-scheme: dark){:root{--bg:#181715;--surface:#252320;--ink:#faf9f5;--muted:#a09d96;--line:#383530;--accent:#d9896e;--accent-ink:#e5a38d;--note:#1f1e1b;--code:#2a2723;--link:#e5a38d;--card:#1f1e1b;--card-line:#383530;--shadow:0 6px 24px rgba(0,0,0,.35);--th-signal:#d9896e;--th-on-accent:#111111;}}
+.skip{color:var(--th-on-accent)}
+body{font-family:var(--th-font-body)}
+h1,h2,h3{font-family:var(--th-font-display)}
+@media (min-width:761px){h2{border-left:5px solid var(--th-signal,var(--accent));margin-left:calc(-14px - 5px)}}
+@media (max-width:760px){h2{border-top-color:var(--th-signal,var(--accent))}}
+header.hero{text-align:left;max-width:720px;margin-left:auto;margin-right:auto}
+header.hero h1,header.hero p.lede{margin-left:0}
+h1{word-break:keep-all;overflow-wrap:anywhere;font-weight:var(--th-h1-weight);}
+</style>
+<style data-polish>
+/* Anthropic 暖米白＋陶土橘編輯風格微調（參考 .gh-ui 設計語彙） */
+article strong {
+  font-weight: 700;
+  background-image: linear-gradient(transparent 64%, rgba(204, 120, 92, 0.22) 64%);
+  padding: 0 2px;
+}
+
+.summary-box,
+aside.note,
+blockquote {
+  border-radius: 12px;
+}
+
+table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="導言與核心發現">導言</a></li><li><a href="#sec-2" title="研究方法與設計">方法</a></li><li><a href="#sec-3" title="發現 01｜全球最希望 Anthropic 開發更安全的 AI，但低收入國家最迫切要求更好的使用管道">發現01</a></li><li><a href="#sec-4" title="發現 02｜受訪者對自身經濟影響多持正面評價，談及周遭人卻壓倒性負面">發現02</a></li><li><a href="#sec-5" title="發現 03｜人們最想保護免於 AI 改變的領域：工作、友誼與藝術">發現03</a></li><li><a href="#sec-6" title="發現 04｜教育、工作與政府是人們最希望 AI 重塑的領域">發現04</a></li><li><a href="#sec-7" title="致謝與研究限制">限制</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>五十萬人對 AI 的真實期待（非官方繁中譯文）</h1>
+<p class="lede">Anthropic Institute《What half a million people want from AI》完整中文譯本</p>
+<p class="byline">譯本整理：2026-12-14　原文發布：2026-12-10</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本頁為 Anthropic Institute 報告《<a href="https://institute.anthropic.com/your-thoughts-on-ai/analysis/" target="_blank" rel="noopener noreferrer">What half a million people want from AI</a>》之非官方繁體中文（臺灣用語）譯文，由 AI 模型翻譯並整理，未經人類逐句校稿。原文版權與最終解釋權歸 Anthropic 原發表機構所有。</p></aside>
+<h2 id="sec-1">導言與核心發現</h2>
+<p>我們詢問了來自 180 個國家的人們，他們對「被 AI 重塑的世界」有什麼樣的願景。</p>
+<p><strong>發表單位與日期：</strong> Societal Impacts, The Anthropic Institute · 2026 年 12 月 10 日</p>
+<p>今年秋天，我們訪談了近 50 萬人，詢問他們對 AI 的期待。我們問了 AI 對他們意味著什麼、至今為止帶來了哪些可能，以及是否伴隨任何代價。我們也詢問他們希望 AI 重塑社會的哪些面向，又希望哪些面向保持原樣。我們收到了來自 180 個國家的回應，這很可能是有史以來規模最大的質性研究。</p>
+<p>我們的分析涵蓋全部 490,074 份訪談。在獲得參與者同意後，我們公開了其中 187,098 份訪談逐字稿（共 275 MB），供大眾<a href="https://institute.anthropic.com/your-thoughts-on-ai/explore/" target="_blank" rel="noopener noreferrer">探索</a>或<a href="https://institute.anthropic.com/your-thoughts-on-ai/download/" target="_blank" rel="noopener noreferrer">下載</a>。</p>
+<p>幾個鮮明的趨勢浮現了出來：</p>
+<ul><li><strong>安全與可近性的分歧：</strong> 在較高收入國家，人們最常要求更安全的 AI；在較低收入國家，人們則傾向要求更便宜、更容易取得的 AI。</li><li><strong>經濟影響的落差：</strong> 大多數表示 AI 改變了自身經濟狀況的人告訴我們，AI 讓他們過得更好，特別是從事體力勞動、服務業或醫療、法律等領域的工作者。但在創意產業工作的人，則更常表示 AI 讓他們失去了工作或客戶。</li><li><strong>希望保留的人類領域：</strong> 當被問及 AI 應該「不要碰觸」什麼領域時，人們最常回答工作、友誼與藝術。許多人也擔心會失去獨立思考的能力。</li><li><strong>期待改變的優先順序：</strong> 全球各地的人們一致希望 AI 改善教育、工作與政府，但最優先項目因地區而異：非洲、南亞與拉丁美洲首選教育；西歐首選政府；北美、東亞與大洋洲首選工作。</li></ul>
+<hr>
+<h2 id="sec-2">研究方法與設計</h2>
+<p>在 2026 年 9 月 29 日至 10 月 7 日期間，我們在 Claude 上向使用者顯示彈出視窗，邀請他們參與訪談。</p>
+<p>我們使用 <strong>Anthropic Interviewer</strong>（一款運用 Claude 進行開放式對話的工具）來執行每場訪談。每場訪談約持續 15 分鐘，涵蓋九個問題，探討 AI 如何改變參與者的生活，以及他們對未來 AI 的期待。</p>
+<p>我們讓每位參與者自行決定是否公開自己的訪談內容。對話開始前，我們詳細說明了公開流程，包含讀者有可能從分享的內容中辨識出參與者身分，並示範了應避免提及的敏感資訊類型。訪談結束後，參與者會重新閱讀一次自己的對話紀錄，才決定是否公開。</p>
+<hr>
+<h2 id="sec-3">發現 01｜全球最希望 Anthropic 開發更安全的 AI，但低收入國家最迫切要求更好的使用管道</h2>
+<p>我們詢問人們希望 Anthropic 做出什麼改變或採取什麼不同做法。回應大致落入兩大類：<strong>更安全地開發 AI</strong>，或<strong>改善 AI 的使用管道</strong>。</p>
+<p>在北美、歐洲、東亞與大洋洲，要求「更安全的 AI」是壓倒性多數。而在非洲、拉丁美洲、中東以及中亞、南亞與東南亞，更多人要求透過降低價格、新增功能或提高使用額度來獲得更好的使用管道。在東歐，要求安全與要求使用管道的比例相差不到 2 個百分點。</p>
+<h3>更安全地開發 AI</h3>
+<p>一個國家的財富水準越高，人們要求更安全 AI 的比例就越高（相關係數 <code>r = 0.886</code>）；反之，國家財富水準越低，人們認為 AI 太貴的比例就越高（相關係數 <code>r = −0.894</code>）。</p>
+<p>在高收入國家，最常見的安全疑慮是「AI 正在超越人類的控制」。高收入國家約有 <strong>6%</strong> 的人明確呼籲放慢或暫停 AI 的開發。其他人則擔心 AI 會被濫用（最常被提及的是用於戰爭），或不信任那些被視為「把利潤擺在第一位」的公司。在低收入國家，雖然要求更安全 AI 的人較少，但他們最擔心的事與高收入國家完全相同：AI 超越人類控制。</p>
+<h3>改善 AI 的使用管道</h3>
+<p>在低收入國家，人們更常表示 AI 太貴，有些人甚至必須在「訂閱 AI」與「食物或房租」之間做抉擇。一位喀麥隆的教師便談到了這項沉重的經濟權衡。</p>
+<p>其他受訪者則已經開始依賴 AI 維生。一位在烏干達從事資料工作的受訪者表示，AI 幫他省下大量時間，讓他得以兼職第二份工作；若沒有這份收入，他將無法負擔家人的溫飽與孩子的學費。</p>
+<p>在高收入地區，價格顯然較少成為抱怨焦點。受訪者更常描述他們希望 AI 具備的新功能，或抱怨使用額度（credits）太快用完。也有人分享 AI 犯錯導致自己失去工作的經驗：一位美國的專家證人在研究簡報中使用 AI，結果 AI 捏造了錯誤的註腳並引用網路論壇文章，被對方律師當場抓包，該名受訪者最終被撤換並退出該案件。</p>
+<h3>調整 AI 發展的步調</h3>
+<p>支持放慢或暫停 AI 開發的聲音在北美、西歐與大洋洲較為普遍；支持加速開發的聲音則在中亞與東亞較為常見。支持加速的人往往提到自己或國家正面臨的壓力，例如日本受訪者希望 AI 接手工作或緩解勞動力短缺的比例，大約是美國的兩倍。</p>
+<p>一位日本辦公室職員形容，他希望把盡可能多的生活事務交給 AI，盼望這項技術「趕快把勞動從人類手中拿走」。一位南韓程式設計師則認為大規模失業無可避免，國家越早經歷這個過程，就越早能建立某種形式的基本收入制度。</p>
+<p>相對地，在北美、西歐與大洋洲，多數呼籲放慢腳步的人仍肯定 AI 的好處，但對開發方式感到憂慮。「我不敢相信我會這樣說，」一位 98% 程式碼都靠 AI 撰寫的創辦人表示，「請慢下來。」</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">地區</th><th scope="col">要求放慢或暫停</th><th scope="col">要求加速開發</th></tr></thead><tbody><tr><td class="k" data-label="地區">東亞</td><td data-label="要求放慢或暫停">2.3%</td><td data-label="要求加速開發">8.0%</td></tr><tr><td class="k" data-label="地區">中亞與高加索</td><td data-label="要求放慢或暫停">2.5%</td><td data-label="要求加速開發">4.8%</td></tr><tr><td class="k" data-label="地區">中東</td><td data-label="要求放慢或暫停">3.0%</td><td data-label="要求加速開發">4.3%</td></tr><tr><td class="k" data-label="地區">東南亞</td><td data-label="要求放慢或暫停">2.3%</td><td data-label="要求加速開發">3.5%</td></tr><tr><td data-label="地區">拉丁美洲與加勒比海</td><td data-label="要求放慢或暫停">2.0%</td><td data-label="要求加速開發">2.7%</td></tr><tr><td class="k" data-label="地區">北非</td><td data-label="要求放慢或暫停">2.9%</td><td data-label="要求加速開發">3.5%</td></tr><tr><td class="k" data-label="地區">撒哈拉以南非洲</td><td data-label="要求放慢或暫停">2.2%</td><td data-label="要求加速開發">2.4%</td></tr><tr><td class="k" data-label="地區">南亞</td><td data-label="要求放慢或暫停">3.2%</td><td data-label="要求加速開發">3.0%</td></tr><tr><td class="k" data-label="地區">東歐</td><td data-label="要求放慢或暫停">4.5%</td><td data-label="要求加速開發">4.2%</td></tr><tr><td class="k" data-label="地區">北美</td><td data-label="要求放慢或暫停">5.9%</td><td data-label="要求加速開發">4.0%</td></tr><tr><td class="k" data-label="地區">西歐</td><td data-label="要求放慢或暫停">5.3%</td><td data-label="要求加速開發">3.2%</td></tr><tr><td class="k" data-label="地區">大洋洲</td><td data-label="要求放慢或暫停">6.8%</td><td data-label="要求加速開發">3.3%</td></tr></tbody></table></div>
+<h3>共識其實大於分歧</h3>
+<p>儘管全球各地的優先順序不同，對話依然圍繞著許多相同的核心議題。在全部 12 個地區中，「更安全的 AI」都名列前三大請求，且在每個地區，「AI 超越人類控制」都是安全類理由的第一或第二名。同時，每個地區至少有五分之一的人要求更好的使用管道（更多功能、更低價格或更高額度）。即使在富裕國家，也有人為價格所苦——一位德國受訪者表示生活成本越來越高，已經變成「在食物與 AI 之間做選擇」。</p>
+<hr>
+<h2 id="sec-4">發現 02｜受訪者對自身經濟影響多持正面評價，談及周遭人卻壓倒性負面</h2>
+<p>許多人告訴我們 AI 對他們的經濟狀況產生了實質影響。最常見的例子包括：用 AI 打造產品、完成原本需要花錢外包的工作，或靠 AI 協助找到工作。整體而言，約四分之三的個人經濟敘述顯示 AI 改善了經濟結果。</p>
+<p>但也有人描述 AI 讓他們的經濟處境惡化：隨著越來越多人採用 AI，接案者失去客戶、雇主用 AI 取代員工導致求職困難，以及 AI 工具犯下代價高昂的錯誤。</p>
+<h3>依職業別區分</h3>
+<p>在針對受訪者自身經濟狀況的 <strong>10,585 則</strong>按起始職業分類的敘述中，最初從事技工、體力勞動與服務業的工作者，回報靠 AI 實現向上流動的比例最高。他們描述自己利用 AI 跨入軟體、辦公室或遠距工作領域——例如一位阿根廷的卡車司機，儘管對電腦一無所知，仍用 AI 開始為小型企業開發庫存管理軟體。</p>
+<p>企業主以及需要高等學歷的領域（如教育、醫療、法律與科學）也分享了許多向上流動的故事。然而，藝術、設計與媒體從業人員表示 AI 造成經濟損害的機率，是其他領域的兩倍。值得注意的是，軟體工程師呈現高度兩極化：認為 AI 讓自己倒退的人，與認為 AI 讓自己前進的人幾乎各佔一半。</p>
+<h3>依自身與周遭人的差異</h3>
+<p>雖然受訪者普遍對 AI 影響自身經濟抱持正面態度，但當他們談論「周遭其他人」的經濟影響時，超過 80% 的故事都是負面的。</p>
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">評估對象（經濟影響敘述）</th><th scope="col">認為 AI 有幫助</th><th scope="col">認為 AI 造成傷害</th><th scope="col">樣本敘述數</th></tr></thead><tbody><tr><td data-label="評估對象（經濟影響敘述）">受訪者自身經濟狀況</td><td data-label="認為 AI 有幫助">76%</td><td data-label="認為 AI 造成傷害">24%</td><td data-label="樣本敘述數">22,285 則</td></tr><tr><td data-label="評估對象（經濟影響敘述）">周遭其他人的經濟狀況</td><td data-label="認為 AI 有幫助">18%</td><td data-label="認為 AI 造成傷害">82%</td><td data-label="樣本敘述數">9,062 則</td></tr></tbody></table></div>
+<h3>依任務別區分</h3>
+<p>我們也詢問人們「AI 讓事情變好」與「AI 讓事情變糟」的具體經驗。正面效益多集中在生產力——特別是撰寫軟體、學習與研究、以及寫作（例如德國一位養蜂人用 AI 建置了每天自動秤重蜂巢三次的系統）。在八大任務類別中，平均 <strong>76%</strong> 的經驗為正面，但不同子任務的感受落差極大：</p>
+<ul><li><strong>軟體開發</strong>：前端開發與桌面應用程式普遍獲得正面評價，但<strong>程式碼審查（code review）約有三分之二的提及是負面的</strong>。一位法國資深開發者形容看著產品被建構出來像讀一本欲罷不能的好書，但每天需要審查的程式碼量從 1 份暴增到 10 份，「認知疲勞（cognitive fatigue）」隨之襲來。</li><li><strong>情感支持與陪伴</strong>：用於「自我反思」時高達 <strong>90% 正面</strong>；但涉及「政治與社會議題」時僅 <strong>40% 正面</strong>。一位日本受訪者欣賞 AI 在他對新聞抱持偏見時提醒他停下來思考，但也覺得涉及政治正確議題時，AI 只是直接反駁，並未試圖理解他的意思。</li></ul>
+<h3>依使用者是誰區分</h3>
+<p>人們傾向對自己使用 AI 的經驗給出較正面評價，對他人使用 AI 則較為負面。在 394,655 則正面敘述中，<strong>96%</strong> 談論的是受訪者自己使用 AI，僅 <strong>4%</strong> 談論他人或整體 AI；但在 338,388 則負面敘述中，<strong>24%</strong> 談論的是他人使用 AI 或整體 AI（比例是正面敘述的 <strong>6 倍</strong>），<strong>76%</strong> 談論自己。研究者指出，這可能與心理學上的「第三人稱效應（third-person effect）」有關——人們傾向認為媒體與技術對他人的負面影響大於對自己的影響。</p>
+<hr>
+<h2 id="sec-5">發現 03｜人們最想保護免於 AI 改變的領域：工作、友誼與藝術</h2>
+<p>當被問及不希望 AI 改變什麼時，全球最常見的答案是工作、友誼與藝術，且地區差異明顯：</p>
+<ul><li><strong>工作與就業</strong>：非洲、拉丁美洲、大洋洲、中東及亞洲大部分地區的首選。</li><li><strong>友誼與社交生活</strong>：北美與西歐的首選。</li><li><strong>藝術</strong>：東亞與東歐的首選。</li></ul>
+<h3>工作與就業</h3>
+<p>人們最擔心的仍是工作被搶走。一位約旦的作家表示，他的團隊剛被要求訓練一個 AI 模型來執行他們自己原本負責的工作；一位西班牙的程式設計師說，他當初是因為熱愛寫程式才入行，如今在工作上卻一行程式碼都不用自己寫。</p>
+<h3>友誼與社交生活</h3>
+<p>人們最害怕人類轉向 AI 而不再彼此交流。在幾內亞，一位有時會整夜與 AI 聊天的受訪者表示，他的妻子抱怨 AI 已經成了「她的共妻（co-wife）」。在西班牙，一位受訪者提到自己問 AI 該怎麼回覆男友，結果男友也做了一樣的事，「到頭來變成兩個 AI 在對話」。一位美國平面設計師因為用 AI 聊天機器人進行角色扮演，遭到藝術家朋友們指責：「你正在使用那個讓你失去自由接案工作的東西。」</p>
+<p>不過也有人認為 AI 減輕了關係的壓力。一位日本受訪者表示，過去和伴侶都處於低潮時互相傾訴常引發爭吵，現在他把沉重的情緒帶給 AI 消化，反而讓伴侶關係變得更輕鬆。</p>
+<h3>藝術與人類經驗</h3>
+<p>主張保護藝術的人強調，藝術必須源自於人類的真實經驗。有人說，表演者偶爾走音或稍微落拍，「正因為藝術之所以為藝術，在於它是屬於人的」。許多創作者則擔心生計——一位終生學習插畫的波蘭創作者表示，AI 用他們偶像的作品進行訓練，最後卻讓插畫家失去了客戶。</p>
+<h3>過度依賴的隱憂</h3>
+<p>儘管訪談並未直接詢問，仍有 <strong>215,038 人</strong>主動提及對 AI <strong>過度依賴（overreliance）</strong>的擔憂，多數人已在自己或他人身上見過這種情況。一位德國父母某晚疲憊時用 AI 寫睡前故事唸給兒子聽，孩子從此一直吵著要聽手機唸故事，讓這位父母決定不再用 AI 做這件事。日本與南韓的受訪者甚至形容自己正在失去語言能力——一位用 AI 回覆所有訊息的日本受訪者說：「真正的我最近已經很久沒有出現在世界上了。」還有一位南韓受訪者為自己竟向 AI 詢問「該如何回覆親友過世的消息」而深感自責。</p>
+<h3>人們刻意避開用 AI 的事</h3>
+<p>被問到刻意不用 AI 或用起來感到不安的場景時，人們最常避免的是<strong>向 AI 分享個人隱私細節</strong>，且避諱內容因地區而異：南亞較常避免上傳自己與家人的照片；日韓較常避免分享工作細節；歐美與大洋洲則較常避免分享健康資訊。主要原因在於擔心資料流向，以及不確定 AI 產出是否夠好、是否還能保有自身技能。</p>
+<hr>
+<h2 id="sec-6">發現 04｜教育、工作與政府是人們最希望 AI 重塑的領域</h2>
+<p>當被問到最希望 AI 協助改變什麼時，非洲、南亞、拉丁美洲、中東、中亞與高加索及東歐最期盼改善<strong>教育與學習</strong>；西歐最希望改變<strong>政府與政治</strong>；北美、大洋洲、東亞與東南亞則最聚焦<strong>工作與經濟</strong>。（註：由於題目本身舉了工作、學校、醫療與政府作為範例，可能引導了受訪方向，因此「各地區之間的差異」比「整體排名」更具解讀價值。）</p>
+<h3>教育與學習的拉鋸</h3>
+<p>在教育領域，人們的期待呈現直接對立：一派希望限制或禁止在學校使用 AI，讓學生學會獨立思考（一位喀麥隆護理師建議 AI 只在下午五點後開放）；另一派則期盼 AI 提供個人化教學（一位曾中斷學業的日本受訪者靠 AI 依自身程度補習漢字、英文與歷史）。</p>
+<p>學生、家長與教師對 AI 在課堂中的評價落差極大：</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">觀察角色</th><th scope="col">認為 AI 對學生學習有幫助的比例</th></tr></thead><tbody><tr><td data-label="觀察角色">學生（談自己使用）</td><td data-label="認為 AI 對學生學習有幫助的比例">74%</td></tr><tr><td data-label="觀察角色">家長（談孩子使用）</td><td data-label="認為 AI 對學生學習有幫助的比例">62%</td></tr><tr><td data-label="觀察角色">學生（談同學使用）</td><td data-label="認為 AI 對學生學習有幫助的比例">34%</td></tr><tr><td data-label="觀察角色">教師（談學生使用）</td><td data-label="認為 AI 對學生學習有幫助的比例">14%</td></tr></tbody></table></div>
+<p>多位教師憂心 AI 讓學生產生「假性理解」的錯覺。一位美國教師表示，學生交出完美的作業，考試卻慘遭滑鐵盧，因為他們「真的以為讀過 AI 的解釋就代表自己懂了」。一位伊拉克英文教師更擔心這種三方皆大歡喜的假象：「學生以為自己在進步，老師看到更漂亮的作業，大家都開心——直到工具消失的那一天。」</p>
+<h3>工作與經濟</h3>
+<p>多數人希望 AI 提升效率、消除繁瑣雜務（例如美國夏令營助理主任原本每天花 30 分鐘列印並分類學員信件，現在全交給 AI）。也有人已經遭受衝擊——一位擁有 10 年經驗的希臘開發者表示已找不到工作，正認真考慮轉行去捕鮪魚。</p>
+<p>在非洲，「工作」同時高居「最不想讓 AI 改變（第 1 名）」與「最希望 AI 改變（第 2 名）」榜單。這並不矛盾：人們希望 AI 協助媒合高薪工作、減輕辛勞或減少工時，但不要奪走人類的飯碗。</p>
+<h3>政府與政治</h3>
+<p>在政府治理方面，最普遍的期待是減少官僚繁文縟節（縮短排隊、減少表單、看懂法規）。在拉丁美洲、撒哈拉以南非洲、南亞與東南亞，人們更常希望 AI 能協助打擊貪腐與犯罪（例如印度受訪者抱怨連請官員調閱檔案都要行賄）。一位波蘭受訪者甚至希望由「無法被賄賂、為全人類服務的軟體」來取代政客。</p>
+<h3>科學與醫療</h3>
+<p>在問題範例之外，<strong>科學研究（特別是醫學研究）</strong>是人們最常主動提出的願景，尤以北美、大洋洲與歐洲最為明顯。人們最期盼 AI 攻克癌症與缺乏商業誘因的罕見疾病（orphan conditions）。一位來自台灣的受訪者則提出非常寫實的期待：希望由 AI 來操作實驗室儀器，因為少子化正讓實驗室面臨人力短缺。</p>
+<hr>
+<h2 id="sec-7">致謝與研究限制</h2>
+<p>我們感謝參與訪談的 <strong>490,074 位</strong>受訪者，他們累計投入了相當於超過 <strong>14 年</strong>的對話時間。本研究由 Kunal Handa 領銜設計與分析，Shan Carter 主導資料視覺化，Kyle Turman 負責網站視覺設計，並由 Anthropic Societal Impacts 團隊共同完成（發表日期：2026 年 12 月 10 日）。</p>
+<p><strong>附註與研究限制</strong>：本研究邀請對象為 Claude 使用者，並非全球一般人口的隨機樣本；自身與周遭人經濟評價的落差，可能來自受訪族群特性、負面消息較易被記住，或「第三人稱效應」；部分題目允許複選，且各指標之分母為特定主題的敘述數而非全體受訪者。</p>
+</article></main>
+<footer>
+<p>本頁為 Anthropic Institute 報告《What half a million people want from AI》之非官方繁體中文譯文，由 AI 模型翻譯並整理，未經人工逐句校稿。</p>
+<p>返回導讀：<a href="index.html">近五十萬人對 AI 的真實矛盾</a></p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img')||box.appendChild(document.createElement('img')), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

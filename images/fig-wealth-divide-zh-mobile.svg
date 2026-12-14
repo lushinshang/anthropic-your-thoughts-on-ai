@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <title>國家財富與 AI 安全／可近性訴求分歧圖（手機版）</title>
+  <desc>手機直式版：比較高收入國家與低收入國家在 AI 安全與可近性上的訴求分歧，並標示東亞例外趨勢。</desc>
+  <style>
+    .bg { fill: #faf9f5; }
+    .card { fill: #ffffff; stroke: #e6dfd8; stroke-width: 2; }
+    .card-warm { fill: #f5f0e8; stroke: #cc785c; stroke-width: 3; }
+    .title { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 38px; font-weight: 700; fill: #141413; }
+    .h2 { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 30px; font-weight: 700; fill: #141413; }
+    .body { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 26px; font-weight: 500; fill: #3d3d3a; }
+    .accent { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 28px; font-weight: 700; fill: #9c4b32; }
+    .safe { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 28px; font-weight: 700; fill: #0b5c51; }
+    .anim-1 { opacity: 0.35; animation: fadeIn 0.7s ease-out 0.1s forwards; }
+    .anim-2 { opacity: 0.35; animation: fadeIn 0.7s ease-out 0.35s forwards; }
+    .anim-3 { opacity: 0.35; animation: fadeIn 0.7s ease-out 0.6s forwards; }
+    .bar-grow { transform-box: fill-box; transform-origin: left center; transform: scaleX(0.3); animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards; }
+    .pulse-dot { animation: pulseGlow 2.4s ease-in-out infinite; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes growBar { to { transform: scaleX(1); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-1, .anim-2, .anim-3, .bar-grow, .pulse-dot { opacity: 1; transform: none; animation: none; }
+    }
+  </style>
+  <rect class="bg" width="720" height="1280" rx="18"/>
+  <text class="title" x="360" y="90" text-anchor="middle">國家財富與 AI 訴求分歧</text>
+
+  <g class="anim-1">
+    <rect class="card" x="40" y="140" width="640" height="330" rx="16"/>
+    <rect x="40" y="140" width="640" height="12" rx="6" fill="#0f7b6c"/>
+    <circle class="pulse-dot" cx="640" cy="200" r="10" fill="#0f7b6c"/>
+    <text class="h2" x="76" y="210">高收入國家：優先要求更安全</text>
+    <text class="safe" x="76" y="275">與財富正相關</text>
+    <text class="body" x="76" y="325">r = 0.886</text>
+    <text class="body" x="76" y="395">呼籲放慢或暫停</text>
+    <text class="safe" x="340" y="395">約 6%</text>
+  </g>
+
+  <g class="anim-2">
+    <rect class="card" x="40" y="510" width="640" height="330" rx="16"/>
+    <rect x="40" y="510" width="640" height="12" rx="6" fill="#cc785c"/>
+    <circle class="pulse-dot" cx="640" cy="570" r="10" fill="#cc785c"/>
+    <text class="h2" x="76" y="580">低收入國家：優先要求更好取得</text>
+    <text class="accent" x="76" y="645">與財富負相關</text>
+    <text class="body" x="76" y="695">r = −0.894</text>
+    <text class="body" x="76" y="770">撒哈拉以南非洲抱怨太貴為北美四倍</text>
+  </g>
+
+  <g class="anim-3">
+    <rect class="card-warm" x="40" y="880" width="640" height="330" rx="16"/>
+    <text class="h2" x="76" y="955">東亞例外：高收入卻最想加速</text>
+    <text class="accent" x="76" y="1025">放慢 2.3% vs 加速 8.0%</text>
+    <rect class="bar-grow" x="76" y="1075" width="130" height="30" rx="8" fill="#0f7b6c"/>
+    <rect class="bar-grow" x="230" y="1075" width="400" height="30" rx="8" fill="#cc785c"/>
+  </g>
+</svg>

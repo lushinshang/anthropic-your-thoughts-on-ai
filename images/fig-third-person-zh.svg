@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <title>自身與周遭他人評價落差圖（桌面版）</title>
+  <desc>比較受訪者對自身與周遭他人經濟影響的評價落差，以及校園四種角色對學生使用 AI 的正面評價階梯。</desc>
+  <style>
+    .bg { fill: #faf9f5; }
+    .card { fill: #ffffff; stroke: #e6dfd8; stroke-width: 2; }
+    .title { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 32px; font-weight: 700; fill: #141413; }
+    .h2 { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 23px; font-weight: 700; fill: #141413; }
+    .body { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 20px; font-weight: 500; fill: #3d3d3a; }
+    .accent { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 21px; font-weight: 700; fill: #9c4b32; }
+    .anim-1 { opacity: 0.35; animation: fadeIn 0.7s ease-out 0.1s forwards; }
+    .anim-2 { opacity: 0.35; animation: fadeIn 0.7s ease-out 0.35s forwards; }
+    .bar-grow { transform-box: fill-box; transform-origin: left center; transform: scaleX(0.25); animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards; }
+    .pulse-box { animation: pulseGlow 2.6s ease-in-out infinite; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes growBar { to { transform: scaleX(1); } }
+    @keyframes pulseGlow { 0%, 100% { stroke-opacity: 0.4; } 50% { stroke-opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-1, .anim-2, .bar-grow, .pulse-box { opacity: 1; transform: none; animation: none; }
+    }
+  </style>
+  <rect class="bg" width="1200" height="675" rx="16"/>
+  <text class="title" x="600" y="65" text-anchor="middle">自己用得順手，看別人用卻不妙</text>
+
+  <g class="anim-1">
+    <rect class="card" x="55" y="105" width="525" height="515" rx="14"/>
+    <text class="h2" x="90" y="160">經濟影響評價落差</text>
+    <text class="body" x="90" y="230">談自己：76% 變好 / 24% 受損</text>
+    <rect class="bar-grow" x="90" y="250" width="342" height="28" rx="6" fill="#0f7b6c"/>
+    <rect class="bar-grow" x="436" y="250" width="108" height="28" rx="6" fill="#d8cfc4"/>
+    <text class="body" x="90" y="340">談周遭他人：18% 變好 / 82% 受損</text>
+    <rect class="bar-grow" x="90" y="360" width="81" height="28" rx="6" fill="#0f7b6c"/>
+    <rect class="bar-grow" x="175" y="360" width="369" height="28" rx="6" fill="#cc785c"/>
+    <rect class="pulse-box" x="90" y="450" width="454" height="110" rx="10" fill="#f5f0e8" stroke="#cc785c" stroke-width="2"/>
+    <text class="accent" x="112" y="515">負面敘述提他人比例為正面 6 倍</text>
+  </g>
+
+  <g class="anim-2">
+    <rect class="card" x="620" y="105" width="525" height="515" rx="14"/>
+    <text class="h2" x="655" y="160">校園 AI 評價階梯斷層</text>
+
+    <text class="body" x="655" y="235">學生看自己</text>
+    <rect class="bar-grow" x="810" y="213" width="222" height="28" rx="6" fill="#0f7b6c"/>
+    <text class="body" x="1048" y="235">74%</text>
+
+    <text class="body" x="655" y="330">家長看孩子</text>
+    <rect class="bar-grow" x="810" y="308" width="186" height="28" rx="6" fill="#0f7b6c"/>
+    <text class="body" x="1012" y="330">62%</text>
+
+    <text class="body" x="655" y="425">學生看同學</text>
+    <rect class="bar-grow" x="810" y="403" width="102" height="28" rx="6" fill="#cc785c"/>
+    <text class="body" x="928" y="425">34%</text>
+
+    <text class="body" x="655" y="520">教師看學生</text>
+    <rect class="bar-grow" x="810" y="498" width="42" height="28" rx="6" fill="#a9583e"/>
+    <text class="accent" x="868" y="520">14%</text>
+  </g>
+</svg>
