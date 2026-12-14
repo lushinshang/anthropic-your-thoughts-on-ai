@@ -116,6 +116,16 @@ sources:
 
 ---
 
+## 外部怎麼看這份報告：媒體與技術社群的三種視角
+
+這份報告在 2026 年 12 月 10 日公開後，國際媒體、台灣職場平台與技術社群各自抓出了不同的討論重點：
+
+- **國際科技媒體看「貧富落差」與「失去獨立思考」**：[TechCrunch](https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/) 聚焦「安全訴求（32%）與改善管道（27%）」的全球落差，並提醒受訪者全數為 Claude 與 Claude Code 活躍用戶；[The Decoder](https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/) 則把焦點放在未經主動詢問卻湧現的 21.5 萬則「AI 依賴」討論，指出許多人最害怕的是逐漸失去自己思考的能力。
+- **台灣媒體與職場平台看「工作與焦慮的矛盾」**：[TechNews 科技新報](https://technews.tw/2026/12/14/what-half-a-million-people-want-from-ai/) 重點整理了人類最想保護的工作、友誼與藝術三大領域；[104 職場力](https://blog.104.com.tw/anthropic-490k-interviews-ai-jobs-anxiety/) 則從勞動市場視角切入，解讀「自己 76% 變好、周遭 82% 變糟」的心理落差，並提醒讀者別把深度用戶樣本直接當成全民民調。
+- **技術社群質疑「安全」語意落差與企業敘事**：在 [Hacker News 討論串](https://news.ycombinator.com/item?id=50840859) 中，不少工程師提出反面解讀——一般受訪者口中的「安全」，往往指的是工作穩定、不被操控與工具可靠度，而非 AI 研究圈討論的「對齊風險」，質疑報告將偏向生計與勞動壓力的草根回饋，收斂成企業擅長的「AI 安全」敘事，也再次指出「用 AI 訪談付費用戶」會遺漏完全不用 AI 的受衝擊族群。
+
+---
+
 ## 帶走的事
 
 這份報告沒有替受訪者選邊。它攤開的是同一個技術在不同位置上造成的兩極體感：對缺乏資源的人來說，AI 是跨過門檻的梯子；對身處飽和市場或教育現場的人來說，它卻同時帶來替代焦慮與審查疲勞。
@@ -136,3 +146,8 @@ sources:
 - [Your thoughts on AI（Anthropic Institute 專案總覽與公開資料集入口）](https://institute.anthropic.com/your-thoughts-on-ai/)
 - [Download the interviews（187,098 份公開匿名訪談資料集下載頁）](https://institute.anthropic.com/your-thoughts-on-ai/download/)
 - [五十萬人對 AI 的真實期待（本專案整理之非官方繁中譯文頁）](translation-zh.html)
+- [Claude users’ biggest request is AI safety（TechCrunch，2026 年 12 月 13 日）](https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/)
+- [People worry they’ll forget how to think for themselves, Anthropic survey finds（The Decoder）](https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds/)
+- [Anthropic 問卷揭密近 50 萬人對 AI 的真實期待（TechNews 科技新報，2026 年 12 月 14 日）](https://technews.tw/2026/12/14/what-half-a-million-people-want-from-ai/)
+- [104 職場力對 Anthropic 49 萬份訪談之職場焦慮解析（blog.104.com.tw）](https://blog.104.com.tw/anthropic-490k-interviews-ai-jobs-anxiety/)
+- [Hacker News 開發者社群討論串（news.ycombinator.com）](https://news.ycombinator.com/item?id=50840859)
